@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消防隊密室大挑戰（綜合活動第三、四節）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap"> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap">
+<style>
+section {
+  background: #FBF6EE;
+  color: #1F2430;
+  padding: 128px;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.warm { background: #F3E9DC; }
+section.dark { background: #1F2430; color: #FBF6EE; }
+section.fire { background: #B8341C; color: #FBF6EE; }
+section.foot { padding: 128px 128px 160px; }
+
+.eyebrow { font-size: 28px; font-weight: 700; color: #B8341C; letter-spacing: 0.08em; margin: 0 0 20px; }
+section.dark .eyebrow { color: #F2A93B; }
+section.fire .eyebrow { color: #F9D9A6; }
+
+h1 { font-size: 120px; font-weight: 900; line-height: 1.1; margin: 0; }
+h2 { font-size: 72px; font-weight: 900; line-height: 1.2; margin: 0 0 56px; }
+h3 { font-size: 44px; font-weight: 700; line-height: 1.3; margin: 0 0 16px; }
+p { font-size: 32px; line-height: 1.55; margin: 0; color: #3F4350; }
+section.dark p { color: #D9D3C7; }
+section.fire p { color: #FBF6EE; }
+li { font-size: 32px; line-height: 1.55; color: #3F4350; margin: 0 0 12px; }
+section.dark li { color: #D9D3C7; }
+
+.lead { font-size: 44px; line-height: 1.45; color: #1F2430; }
+section.dark .lead, section.fire .lead { color: #FBF6EE; }
+.hl { color: #B8341C; font-weight: 700; }
+section.dark .hl { color: #F2A93B; }
+.mark { background: #F2A93B; color: #1F2430; padding: 0 10px; border-radius: 6px; }
+
+.row { display: flex; gap: 40px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+.spacer { flex: 1; }
+
+.card { flex: 1; background: #FFFDF8; border-radius: 24px; padding: 44px 48px; border-top: 10px solid #D9482B; }
+.card.amber { border-top-color: #F2A93B; }
+.card.ink { border-top-color: #1F2430; }
+section.warm .card { background: #FFFDF8; }
+section.dark .card { background: #2B3140; }
+section.dark .card h3 { color: #FBF6EE; }
+.card p { font-size: 30px; }
+
+.tag { font-size: 24px; font-weight: 700; color: #1F2430; background: #F2A93B; padding: 6px 18px; border-radius: 999px; align-self: flex-start; margin: 0 0 20px; }
+
+.num { font-family: 'Oswald', 'Noto Sans TC', Arial, sans-serif; font-size: 160px; font-weight: 700; line-height: 1; color: #B8341C; margin: 0; }
+section.dark .num { color: #F2A93B; }
+.num-s { font-family: 'Oswald', 'Noto Sans TC', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1; color: #B8341C; margin: 0; }
+section.dark .num-s { color: #F2A93B; }
+
+.bar-row { display: flex; align-items: center; gap: 32px; margin: 0 0 36px; }
+.bar-label { width: 520px; font-size: 32px; color: #1F2430; }
+section.dark .bar-label { color: #FBF6EE; }
+.bar-track { flex: 1; height: 72px; background: #E6DCCD; border-radius: 12px; display: flex; }
+section.dark .bar-track { background: #3A4152; }
+.bar-fill { height: 72px; background: #D9482B; border-radius: 12px; }
+.bar-fill.amber { background: #F2A93B; }
+.bar-val { width: 160px; font-family: 'Oswald', 'Noto Sans TC', Arial, sans-serif; font-size: 56px; font-weight: 700; color: #B8341C; text-align: right; }
+section.dark .bar-val { color: #F2A93B; }
+
+.bubble { background: #FFFDF8; border-radius: 28px; padding: 32px 40px; font-size: 36px; line-height: 1.45; color: #1F2430; border: 3px solid #E6DCCD; }
+.bubble.me { background: #F2A93B; border-color: #F2A93B; }
+.bubble.bad { border-color: #D9482B; }
+.who { font-size: 24px; font-weight: 700; color: #5A5F6B; margin: 0 0 8px; }
+
+.step { display: flex; gap: 32px; align-items: flex-start; }
+.step-n { width: 88px; height: 88px; border-radius: 44px; background: #D9482B; color: #FBF6EE; font-family: 'Oswald', Arial, sans-serif; font-size: 48px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.step-time { font-size: 28px; font-weight: 700; color: #B8341C; }
+
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: #6B6F7A; margin: 0; }
+section.dark .source { color: #A9A398; }
+section.fire .source { color: #F9D9A6; }
+
+.big-q { font-size: 96px; font-weight: 900; line-height: 1.25; margin: 0; }
+
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; }
+
+.rise { animation: rise 0.6s ease-out both; }
+.d1 { animation-delay: 0.15s; }
+.d2 { animation-delay: 0.3s; }
+.d3 { animation-delay: 0.45s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 444px); gap: 24px 32px; justify-content: center; }
+.grid3 img { width: 444px; height: 314px; object-fit: contain; border-radius: 16px; background: #FBF6EE; }
+
+.linkpill { font-size: 36px; font-weight: 700; background: #F2A93B; color: #1F2430; padding: 20px 48px; border-radius: 999px; align-self: flex-start; }
+.linkpill a { color: #1F2430; }
+
+.rank-tag { width: 150px; font-family: 'Oswald', 'Noto Sans TC', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #F2A93B; margin: 0; }
+
+.chat { width: 1000px; flex: none; border-radius: 24px; overflow: hidden; background: #DCE3EA; }
+.chat-head { background: #3E4A5A; color: #FBF6EE; font-size: 28px; font-weight: 700; padding: 18px 40px; margin: 0; }
+.chat-body { padding: 32px 40px; display: flex; flex-direction: column; gap: 24px; }
+.msg { display: flex; gap: 20px; align-items: flex-start; }
+.avatar { width: 64px; height: 64px; border-radius: 32px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #FBF6EE; background: #4C7FB8; }
+.avatar.b { background: #2E8A6E; }
+.msg-name { font-size: 24px; color: #4A4E58; margin: 0 0 6px; }
+.msg-text { background: #FFFDF8; border-radius: 20px; padding: 14px 28px; font-size: 36px; line-height: 1.4; color: #1F2430; align-self: flex-start; }
+.msg-meta { font-size: 24px; color: #4A4E58; align-self: flex-end; margin: 0; }
+.msg-col { display: flex; flex-direction: column; }
+.msg-wrap { display: flex; gap: 16px; align-items: flex-end; }
+
+/* ===== 播放器 ===== */
+html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
+#stage { position: fixed; inset: 0; overflow: hidden; }
+#deck { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#deck > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; }
+#deck > section:not(.active) { display: none !important; }
+#deck > section aside { display: none; }
+.fragment { transition: opacity .35s ease; }
+
+#ctrl { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; align-items: center; background: rgba(17,19,24,.72); padding: 8px 10px; border-radius: 999px; font: 600 16px/1 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; color: #FBF6EE; transition: opacity .4s; z-index: 50; }
+#ctrl.idle { opacity: 0; }
+#ctrl button { min-width: 44px; height: 44px; border: 0; border-radius: 999px; background: rgba(251,246,238,.12); color: #FBF6EE; font: inherit; cursor: pointer; padding: 0 14px; }
+#ctrl button:hover { background: rgba(251,246,238,.25); }
+#ctrl button:focus-visible { outline: 3px solid #F2A93B; outline-offset: 2px; }
+#pageNo { min-width: 72px; text-align: center; font-variant-numeric: tabular-nums; }
+#progress { position: fixed; left: 0; bottom: 0; height: 4px; background: #F2A93B; transition: width .3s; z-index: 49; }
+
+
+/* ===== 投票頁：拖曳排名 ===== */
+.rk-board { display: grid; grid-template-columns: 220px 1fr; gap: 0 32px; }
+.rk-ranks, .rk-list { display: grid; grid-template-rows: repeat(3, 156px); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.rk-rank { border-radius: 24px; background: rgba(31,36,48,.28); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FBF6EE; }
+.rk-rank b { font-family: 'Oswald', 'Noto Sans TC', sans-serif; font-size: 80px; line-height: 1; color: #F2A93B; }
+.rk-rank span { font-size: 26px; font-weight: 700; margin-top: 6px; }
+.rk-item { display: flex; align-items: center; gap: 28px; background: #FBF6EE; color: #1F2430; border-radius: 24px; padding: 0 32px; box-shadow: 0 8px 0 rgba(31,36,48,.25); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; position: relative; }
+.rk-item.drag { cursor: grabbing; box-shadow: 0 24px 50px rgba(31,36,48,.45); z-index: 5; }
+.rk-item.settle { transition: transform .18s ease; }
+.rk-grip { flex: none; display: grid; grid-template-columns: repeat(2, 10px); gap: 8px; opacity: .35; }
+.rk-grip i { width: 10px; height: 10px; border-radius: 50%; background: #1F2430; }
+.rk-tag { flex: none; font-size: 28px; font-weight: 900; background: #F2A93B; color: #1F2430; border-radius: 999px; padding: 6px 22px; margin: 0; }
+.rk-txt { flex: 1; font-size: 48px; font-weight: 700; line-height: 1.25; margin: 0; }
+.rk-arrows { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.rk-arrows button { width: 64px; height: 56px; border: 2px solid #D9CDBA; background: #fff; border-radius: 12px; font-size: 24px; color: #1F2430; cursor: pointer; }
+.rk-arrows button:disabled { opacity: .3; cursor: default; }
+.rk-bar { display: flex; gap: 20px; align-items: center; margin-top: 40px; }
+.rk-hint { flex: 1; margin: 0; font-size: 28px; color: #F9D9A6 !important; }
+.rk-btn { height: 72px; padding: 0 40px; border-radius: 999px; border: 3px solid #FBF6EE; background: transparent; color: #FBF6EE; font: 700 28px/1 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; cursor: pointer; }
+.rk-btn.lock { background: #F2A93B; border-color: #F2A93B; color: #1F2430; }
+.rk-btn:focus-visible, .rk-arrows button:focus-visible { outline: 4px solid #1F2430; outline-offset: 3px; }
+.rk-board.locked .rk-item { cursor: default; }
+.rk-board.locked .rk-arrows { visibility: hidden; }
+.class-rank { font-size: 30px; font-weight: 700; color: #F2A93B !important; margin: 0 0 32px; }
+#deck .rk-item .rk-txt { color: #1F2430; }
+#deck .rk-item .rk-tag { color: #1F2430; }
+#deck ol[data-fit] { margin: 0; }
+#deck ol[data-fit] li { font-size: inherit; line-height: inherit; color: inherit; margin: 0; }
+#deck .tag { width: fit-content; }
+#deck .tag { color: #1F2430; }
+
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+<section id="cover" class="fire">
+<p class="eyebrow rise">綜合活動｜團隊生活小達人</p>
+<h1 class="rise d1">消防隊<br>密室大挑戰</h1>
+<div class="spacer"></div>
+<p class="lead rise d2">今天，我們班有六個群組正在冒煙！！<br>消防小隊出動之前，我們先釐清：火是怎麼燒起來的？</p>
+</section>
+<section id="situations" class="dark">
+<p class="eyebrow">火災通報・六個群組同時冒煙</p>
+<h2 style="margin:0 0 32px">這六個群組，發生了什麼事？</h2>
+<div class="grid3">
+<img src="img/card1.png" alt="情境1：社會報告第2組，報告明天要交，阿哲已讀不回，小宇質問他每次都這樣">
+<img src="img/card2.png" alt="情境2：健康報告小組，小雯傳上自己負責的部分，阿翔回這樣也叫做完喔">
+<img src="img/card3.png" alt="情境3：畢業海報籌備組正在分配工作，阿翔說不要做海報，你們自己弄啦" style="height:312px;box-sizing:border-box">
+<img src="img/card4.png" alt="情境4：大隊接力加油團，練習又輸了，阿翔說都是大傑害的">
+<img src="img/card5.png" alt="情境5：教室布置小組，小米把小晴貼的字重貼，小晴說那你自己做就好並退出群組">
+<img src="img/card6.png" alt="情境6：打掃工作分配，小米說為什麼每次都是我倒垃圾，很不公平">
+</div>
+</section>
+<section id="recap" class="warm">
+<p class="eyebrow">回到上週・沉默疊高塔</p>
+<h2>上週，你們不能說話，只能比手勢</h2>
+<div class="row">
+<div class="card amber rise"><h3>動手前</h3><p>先把計畫和分工說清楚</p></div>
+<div class="card amber rise d1"><h3>規畫期</h3><p>約定大家都看得懂的手勢</p></div>
+<div class="card amber rise d2"><h3>施工期</h3><p>隨時注意隊友的狀況</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">今天反過來：<span class="hl">可以交流，但只能「打字（寫字）」</span>。<br>你們覺得會比上周來得容易，還是更加困難？</p>
+</section>
+<section id="q-smoke" class="dark">
+<p class="eyebrow">想像一下</p>
+<h2>當教室的某一角落，突然冒出白煙……</h2>
+<div class="row">
+<div class="card rise"><p class="tag">情況 A</p><h3>只有你一個人</h3><p>你正在訂正作業，教室裡正好沒有別人。</p></div>
+<div class="card rise d1"><p class="tag">情況 B</p><h3>旁邊還有兩位同學</h3><p>他們抬頭看了一眼煙，<br>然後低頭繼續寫。</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead" data-fit="grow" style="font-size:35px;font-weight:700;font-style:normal;line-height:1.55;letter-spacing:2.2px;text-transform:none;transform:translate(33px, -169px)">你會起身去告訴別人嗎？</p>
+</section>
+<section id="smoke-exp" class="dark foot">
+<p class="eyebrow">美國，1968 年</p>
+<h2>煙霧實驗：有多少人去報告冒煙？</h2>
+<p class="lead" style="margin:0 0 56px;transform:translate(0, -9px)">研究者將大學生分成以下三種情況，並讓他們待在房間裡寫問卷，<br>然後偷偷從通風口放出無害的白煙，觀察受試者會不會起身去報告：</p>
+<div class="row">
+<div class="card rise"><p class="tag">情況 A</p><h3>自己一個人時</h3><p>房間裡只有受試者一個人。</p></div>
+<div class="card rise d1"><p class="tag">情況 B</p><h3>三個人在一起時</h3><p>三位都是不知情的受試者。</p></div>
+<div class="card rise d2"><p class="tag">情況 C</p><h3>三個人，但旁邊兩人刻意不理會時</h3><p>另外兩位是研究者安排的演員，看到煙也照樣寫問卷。</p></div>
+</div>
+<p class="source">資料來源：Latané &amp; Darley (1968), Journal of Personality and Social Psychology</p>
+</section>
+<section id="smoke-vote" class="fire">
+<p class="eyebrow">全班投票</p>
+<h2 style="margin:0 0 40px">你猜：哪一種情況，最快有人去報告？</h2>
+<div class="rk-board interactive">
+<div class="rk-ranks">
+<div class="rk-rank"><b>1</b><span>最快去報告</span></div>
+<div class="rk-rank"><b>2</b><span>第二快</span></div>
+<div class="rk-rank"><b>3</b><span>最慢去報告</span></div>
+</div>
+<ul class="rk-list" id="rkList" aria-label="三種情況的排名，可拖曳調整"></ul>
+</div>
+<div class="rk-bar interactive">
+<p class="rk-hint" id="rkHint">按住卡片上下拖曳，或點右側箭頭調整順序。</p>
+<button class="rk-btn" id="rkReset" type="button">重新排列</button>
+<button class="rk-btn lock" id="rkLock" type="button">鎖定全班答案</button>
+</div>
+</section>
+<section id="smoke-result" class="dark foot">
+<p class="eyebrow">揭曉・真實的實驗結果</p>
+<h2>跟你們的排名一樣嗎？</h2>
+<p class="lead" style="margin:0 0 56px">在白煙冒出後，去報告的受試者比例：</p>
+<p class="class-rank" id="classRank"></p>
+<div class="bar-row rise"><p class="rank-tag">第 1</p><p class="bar-label">自己一個人時</p><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><p class="bar-val">75%</p></div>
+<div class="bar-row rise d1"><p class="rank-tag">第 2</p><p class="bar-label">三個人在一起時</p><div class="bar-track"><div class="bar-fill amber" style="width:38%"></div></div><p class="bar-val">38%</p></div>
+<div class="bar-row rise d2"><p class="rank-tag">第 3</p><p class="bar-label">三個人，但當旁邊兩人刻意不理會時</p><div class="bar-track"><div class="bar-fill amber" style="width:10%"></div></div><p class="bar-val">10%</p></div>
+<p class="source">資料來源：Latané &amp; Darley (1968), Journal of Personality and Social Psychology</p>
+</section>
+<section id="smoke-why">
+<p class="eyebrow" style="transform:translate(0, -43px)">為什麼就連煙多到受試者開始咳嗽、看不清楚時，還是不去報告？</p>
+<h2>坐著不動的人，心裡可能在想……</h2>
+<div class="row">
+<div class="col grow rise"><div style="display:block; flex:0 0 auto; padding:32px 40px; background:#fffdf8; border:3px solid #e6dccd; border-radius:28px; margin:0" class="bubble">
+        <p style="flex:0 0 auto; font-family:'Noto Sans TC', Arial, sans-serif; font-size:36px; line-height:1.45; color:#1f2430">「大家都沒動，應該沒事吧？」</p>
+      </div><ol data-fit="grow" style="flex:0 0 auto;font-family:'Noto Sans TC', Arial, sans-serif;line-height:1.55;color:#3f4350;list-style-type:decimal;font-size:38px;transform:translate(0, 214px)">
+        <li>看別人的反應來判斷狀況</li>
+      </ol></div>
+<div class="col grow rise d1"><div style="display:block; flex:0 0 auto; padding:32px 40px; background:#fffdf8; border:3px solid #e6dccd; border-radius:28px; margin:0" class="bubble">
+        <p style="flex:0 0 auto; font-family:'Noto Sans TC', Arial, sans-serif; font-size:36px; line-height:1.45; color:#1f2430">「有這麼多人在，總會有人去處理。」</p>
+      </div><p data-fit="grow" style="flex:0 0 auto;font-family:'Noto Sans TC', Arial, sans-serif;line-height:1.55;color:#3f4350;width:912px;font-size:38px;transform:translate(-185px, 214px);box-sizing:border-box">2. 責任被分散到每個人身上，變成好像不是自己的事</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead" style="font-weight:700;font-style:normal;line-height:1.3;letter-spacing:0;text-transform:none">心理學家將這種現象稱做<span style="color:#b8341c"><b>旁觀者效應</b></span><span style="color:#3f4350"><b>：</b></span>在場的人越多，每個人反而越不會出手。</p>
+<h2 id="c2eb7b47" style="box-sizing:border-box;position:absolute;left:50%;width:1664px;font-family:'Noto Sans TC', Arial, sans-serif;font-size:72px;font-weight:900;line-height:1.2;color:#1f2430;transform:translate(-50%, -50%);top:calc(50% + 62.99px)">說明了兩個心理機制</h2>
+</section>
+<section id="chat-smoke" class="warm foot">
+<p class="eyebrow">當研究員把煙霧實驗，搬到網路上 → Markey，2000</p>
+<h2 style="transform:translate(0, 9px)">聊天室研究：當群組裡的人越多，越久才有人回應</h2>
+<div class="row">
+<div class="card rise"><h3>在聊天室發問求助</h3><p>研究者到很多個網路聊天室發問。<br>聊天室裡的人越多，<span style="color:#b8341c"><b>要等越久</b></span>才有人回答。</p></div>
+<div class="card amber rise d1"><h3>但只要叫出名字</h3><p>發問時直接點名某一個人，<span style="color:#b8341c"><b>很快就有人回</b></span>，<br>人多人少幾乎沒差別。</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead" style="transform:translate(0, -33px)">我們班如果有群組，總共會有幾個人？<br>若有人在群組裡吵架時，其他人會做什麼？</p>
+<p class="source">資料來源：Markey (2000), Computers in Human Behavior, 16(2)</p>
+</section>
+<section id="chat-try-1" class="warm">
+<p class="eyebrow">換你試試看・群組模擬（一）</p>
+<h2 style="margin:0 0 32px">群組裡跳出一則訊息……</h2>
+<div class="row">
+<div class="chat">
+<p class="chat-head">運動會進場練習（26）</p>
+<div class="chat-body">
+<div class="msg"><div class="avatar">凱</div><div class="msg-col"><p class="msg-name">阿凱</p><div class="msg-wrap"><p class="msg-text">明天練習要用音響，誰可以幫忙去借？</p><p class="msg-meta">已讀 25</p></div></div></div>
+<div class="fragment" data-fragment-index="1" style="display:flex;flex-direction:column;gap:24px">
+<div class="msg"><div class="avatar">凱</div><div class="msg-col"><p class="msg-name">阿凱</p><p class="msg-text">@小安 你可以幫忙借音響嗎？</p></div></div>
+<div class="msg"><div class="avatar b">安</div><div class="msg-col"><p class="msg-name">小安</p><p class="msg-text">可以啊，我明天早上去借！</p></div></div>
+</div>
+</div>
+</div>
+<div class="col grow">
+<div class="card"><h3>你是第 26 個已讀的人</h3><p>你會回嗎？<br>舉手：我會回<br>不舉手：等別人回</p></div>
+<div class="card amber fragment" data-fragment-index="1"><h3>點名之後呢？</h3><p>被叫到名字的小安，<br>馬上就回了。</p></div>
+</div>
+</div>
+</section>
+<section id="chat-try-2" class="warm">
+<p class="eyebrow">換你試試看・群組模擬（二）</p>
+<h2 style="margin:0 0 32px">阿凱回了一個字</h2>
+<div class="row">
+<div class="chat">
+<p class="chat-head">運動會進場練習（26）</p>
+<div class="chat-body">
+<div class="msg"><div class="avatar b">安</div><div class="msg-col"><p class="msg-name">小安</p><p class="msg-text">可以啊，我明天早上去借！</p></div></div>
+<div class="msg"><div class="avatar">凱</div><div class="msg-col"><p class="msg-name">阿凱</p><p class="msg-text" style="font-size:56px;font-weight:900">喔。</p></div></div>
+</div>
+</div>
+<div class="col grow">
+<div class="card"><h3>阿凱現在是什麼心情？</h3><p>1　放心了<br>2　有點不開心<br>3　沒什麼感覺</p></div>
+<div class="card amber fragment"><h3>阿凱心裡想的是……</h3><p>「太好了，終於有人幫忙！」<br>他只是打字習慣很簡短。</p></div>
+</div>
+</div>
+</section>
+<section id="tap-game" class="fire">
+<p class="eyebrow">親身體驗・1 分鐘小實驗</p>
+<h2>敲桌猜歌</h2>
+<div class="row">
+<div class="col grow">
+<div class="step"><div class="step-n">1</div><p class="lead">兩人一組，一人當「敲的人」，一人當「猜的人」。</p></div>
+<div class="step"><div class="step-n">2</div><p class="lead">敲的人從下面選一首歌，心裡默唱，只用手指在桌上敲出節奏。</p></div>
+<div class="step"><div class="step-n">3</div><p class="lead">敲之前，先在心裡猜：<br>對方猜得出來嗎？</p></div>
+</div>
+<div class="card amber" style="flex:none;width:520px;background:#FBF6EE"><h3 style="color:#1F2430">歌單</h3><p style="color:#3F4350">生日快樂歌<br>小星星<br>兩隻老虎<br>倫敦鐵橋垮下來<br>王老先生有塊地</p></div>
+</div>
+</section>
+<section id="tap-result" class="dark foot">
+<p class="eyebrow">原版實驗・美國史丹佛大學，1990 年</p>
+<h2>敲的人腦中有旋律，聽的人只聽到「叩叩叩」</h2>
+<div class="row" style="gap:80px">
+<div class="col grow rise"><p class="num">50%</p><p class="lead">敲的人預測：<br>大約一半的歌會被猜中</p></div>
+<div class="col grow rise d1"><p class="num">2.5%</p><p class="lead">實際結果：<br>敲了 120 首，只猜中 3 首</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">我們很容易以為：<span class="hl">我腦中想的，別人一定也懂。</span></p>
+<p class="source">資料來源：Elizabeth Newton (1990)，史丹佛大學博士論文研究</p>
+</section>
+<section id="text-tone" class="warm foot">
+<p class="eyebrow">打字也一樣・2005 年的研究</p>
+<h2>同一句話，用說的和用打的，差很多</h2>
+<p class="lead" style="margin:0 0 48px">研究者請大學生傳一些句子給同伴，有的是認真的，有的是在說反話。收到的人要猜：這句是認真的，還是反話？</p>
+<div class="bar-row"><p class="bar-label">用說的（聽得到語氣）</p><div class="bar-track"><div class="bar-fill" style="width:73%"></div></div><p class="bar-val">73%</p></div>
+<div class="bar-row"><p class="bar-label">用打字傳（看不到語氣）</p><div class="bar-track"><div class="bar-fill amber" style="width:56%"></div></div><p class="bar-val">56%</p></div>
+<p>只有兩個選項，亂猜也有 50%。<span class="hl">打字的猜對率，跟亂猜差不多。</span>而且傳訊息的人都很有把握對方看得懂。</p>
+<p class="source">資料來源：Kruger, Epley, Parker &amp; Ng (2005), Journal of Personality and Social Psychology, 89(6)</p>
+</section>
+<section id="two-conditions" class="fire">
+<p class="eyebrow">消防隊守則</p>
+<h2>要撲滅群組的火，回覆要做到兩件事</h2>
+<div class="row">
+<div class="card amber rise" style="background:#FBF6EE"><p class="num-s">1</p><h3 style="color:#1F2430;margin-top:16px">接住對方的心情</h3><p style="color:#3F4350">把你看見的心情說出來：<br>「你一定很急」<br>「你也做得很辛苦」</p></div>
+<div class="card amber rise d1" style="background:#FBF6EE"><p class="num-s">2</p><h3 style="color:#1F2430;margin-top:16px">讓事情可以繼續下去</h3><p style="color:#3F4350">說清楚接下來<br><b>誰</b>、做<b>什麼</b>、<b>什麼時候</b>完成</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">還記得嗎？先處理心情，再處理事情。</p>
+</section>
+<section id="fake-fire" class="warm">
+<p class="eyebrow">練習判斷・這些回覆能滅火嗎？</p>
+<div class="bubble bad" style="margin:0 0 40px"><p class="who">運動會進場練習的群組</p>「每次練習都拖到放學，很煩欸。」</div>
+<div class="row">
+<div class="card ink"><p class="tag">說教型</p><p>「你這樣講很不禮貌欸。」</p></div>
+<div class="card ink"><p class="tag">和稀泥型</p><p>「大家不要吵啦～」</p></div>
+<div class="card ink"><p class="tag">只有心情型</p><p>「我懂，你一定很煩。」</p></div>
+</div>
+<div class="card fragment" style="flex:none;margin-top:40px"><h3>能滅火的回覆</h3><p>「練到放學真的很累，我也想早點回家。明天我去問老師，能不能每次只練 20 分鐘？」</p></div>
+</section>
+<section id="mission" class="dark">
+<p class="eyebrow">消防隊出動</p>
+<h2>三道關卡，全班一起闖</h2>
+<div class="row">
+<div class="card rise"><p class="num-s">1</p><h3 style="margin-top:16px">群組救火</h3><p>寫出能滅火的回覆，<br>拿到拼圖信封</p></div>
+<div class="card rise d1"><p class="num-s">2</p><h3 style="margin-top:16px">拼圖求援</h3><p>碎片不夠？<br>向別組開口、互相幫忙</p></div>
+<div class="card rise d2"><p class="num-s">3</p><h3 style="margin-top:16px">開啟寶箱</h3><p>拼出密碼，<br>打開寶箱</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead"><span class="hl">每一組都完成</span>，全班才能一起打開寶箱。</p>
+</section>
+<section id="g1-steps">
+<p class="eyebrow">關卡一・群組救火</p>
+<h2>每組抽一張群組救火情境卡</h2>
+<div class="col" style="gap:40px">
+<div class="step rise"><div class="step-n">1</div><div class="grow"><h3>讀情境、猜心情</h3><p>群組裡每個人心裡在想什麼？為什麼會這樣說？</p></div><p class="step-time">5 分鐘</p></div>
+<div class="step rise d1"><div class="step-n">2</div><div class="grow"><h3>寫一則暖暖的回覆</h3><p>全組合寫一則要傳到群組的話，檢查兩個滅火條件</p></div><p class="step-time">6 分鐘</p></div>
+<div class="step rise d2"><div class="step-n">3</div><div class="grow"><h3>前往消防站闖關</h3><p>帶著回覆單到空著的消防站，派一位組員念出回覆</p></div><p class="step-time">12 分鐘</p></div>
+</div>
+</section>
+<section id="g1-sheet" class="warm">
+<p class="eyebrow">關卡一・回覆單怎麼寫</p>
+<h2>寫回覆之前，先當一下偵探</h2>
+<div class="row">
+<div class="card"><h3>猜每個人的心情</h3><p>每一列寫一個人物。<br><span class="hl">最後一列固定寫：<br>「群組裡沒說話的人」</span><br>他們在想什麼？為什麼不說話？</p></div>
+<div class="card amber"><h3>找出點火的那句話</h3><p>哪一句話讓火燒起來？<br>如果一開始換個說法，<br>會怎麼說？</p></div>
+<div class="card ink"><h3>寫回覆，再自我檢查</h3><p>寫好後勾選：<br>□ 有接住對方的心情<br>□ 有讓事情可以繼續下去</p></div>
+</div>
+</section>
+<section id="g1-station" class="dark">
+<p class="eyebrow">關卡一・消防站闖關規則</p>
+<h2>火撲滅了？小心餘燼復燃！</h2>
+<div class="row">
+<div class="col grow">
+<div class="step"><div class="step-n">1</div><p class="lead">派一位組員念出回覆，關主會扮演群組裡的人回應你們。</p></div>
+<div class="step"><div class="step-n">2</div><p class="lead">兩個條件都做到，關主會<span class="hl">再回一句</span>。全組討論 2 分鐘，再回應一次。</p></div>
+<div class="step"><div class="step-n">3</div><p class="lead">這次也接住了，火才真的熄滅，拿到拼圖信封。</p></div>
+</div>
+<div class="card" style="flex:none;width:520px"><h3>還沒過關？</h3><p>關主會給提示，修改後再挑戰。</p><h3 style="margin-top:32px">提早過關？</h3><p>到其他消防站觀摩，<br>或幫還沒過關的組別想點子。</p></div>
+</div>
+</section>
+<section id="share" class="warm">
+<p class="eyebrow">中場分享</p>
+<h2>能滅火的話，長什麼樣子？</h2>
+<div class="row">
+<div class="card"><p class="tag">心情句</p><p class="lead">「你一定很急」<br>「你也做得很辛苦」<br>「＿＿＿＿＿＿」</p></div>
+<div class="card amber"><p class="tag">做法句</p><p class="lead">「我們一起分一分」<br>「我可以先做這一段」<br>「＿＿＿＿＿＿」</p></div>
+</div>
+<div class="card ink" style="flex:none;margin-top:40px"><h3>這兩句，哪一句比較好？為什麼？</h3><p>「沒關係，我幫你做完。」　vs　「你做結論那頁，今晚九點前傳上來，可以嗎？」</p></div>
+</section>
+<section id="q-ask" class="fire">
+<p class="eyebrow">進入下一關之前・先猜猜看</p>
+<p class="big-q">等一下，你們的拼圖碎片會不夠，<br>缺的碎片在別組手上。</p>
+<div class="spacer"></div>
+<p class="lead">如果你去問 5 個組，<br>你覺得會有幾組願意給你？</p>
+</section>
+<section id="ask-exp" class="dark foot">
+<p class="eyebrow">真實的實驗・美國哥倫比亞大學，2008 年</p>
+<h2>我們常常小看了別人願意幫忙的程度</h2>
+<div class="row">
+<div class="card"><h3>實驗怎麼做</h3><p>請大學生到校園裡開口請陌生人幫忙：借手機打電話、幫忙填問卷、帶路去體育館。出發前，先猜要問幾個人才會有人答應。</p></div>
+<div class="card amber"><h3>結果</h3><p>大家猜要問的人數，<span class="hl">比實際多了大約一半</span>。願意幫忙的人，比自己想的多很多。</p></div>
+<div class="card ink"><h3>還有一個發現</h3><p>很多人以為用眼神暗示比較好，其實<span class="hl">直接開口問</span>更容易得到幫助。</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">所以，遇到困難時：<span class="mark">直接、有禮貌地開口。</span></p>
+<p class="source">資料來源：Flynn &amp; Lake (2008), Journal of Personality and Social Psychology, 95(1)</p>
+</section>
+<section id="g2-rules">
+<p class="eyebrow">關卡二・拼圖求援</p>
+<h2>缺的碎片在別組手上</h2>
+<div class="row">
+<div class="card"><h3>搜救隊長</h3><p>每組派一位搜救隊長去別組交涉，<span class="hl">每 3 分鐘換人</span>，每個人都要當到。</p></div>
+<div class="card amber"><h3>只能用說的</h3><p>不能拿拼圖給對方看，要用說的描述缺的碎片：是字的哪一部分？有哪些筆畫？</p></div>
+<div class="card ink"><h3>互助規則</h3><p>不能直接拿走別組的碎片。想幫忙別組，先問：「需要幫忙嗎？」</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">聽到老師喊「<span class="hl">看一眼</span>」，可以給對方看拼圖一次。</p>
+</section>
+<section id="g3" class="fire">
+<p class="eyebrow">關卡三・開啟寶箱</p>
+<h2>把六組的拼圖放在一起</h2>
+<div class="row">
+<div class="col grow"><div class="step"><div class="step-n">1</div><p class="lead">把完成的拼圖貼到黑板上，排出正確的一句話。</p></div></div>
+<div class="col grow"><div class="step"><div class="step-n">2</div><p class="lead">翻到背面，由左到右讀出數字。</p></div></div>
+<div class="col grow"><div class="step"><div class="step-n">3</div><p class="lead">得到四位數密碼，全班一起倒數開箱！</p></div></div>
+</div>
+<div class="spacer"></div>
+<p class="big-q" style="text-align:center;letter-spacing:0.2em">□ □ □ □</p>
+</section>
+<section id="reveal-jigsaw" class="dark foot">
+<p class="eyebrow">揭曉・剛剛的拼圖從哪裡來？</p>
+<h2>你們剛剛玩的，是一個真實的教學方法</h2>
+<div class="row">
+<div class="card"><p class="tag">1971 年・美國德州</p><h3>教室裡吵個不停</h3><p>一所學校的學生來自不同族群，第一次同班。大家互相比較、互相嘲笑，常常起衝突。</p></div>
+<div class="card amber"><p class="tag">心理學家的方法</p><h3>拼圖教室</h3><p>每個人只拿到一部分資料，一定要聽別人說、互相幫忙，才拼得出完整的答案。</p></div>
+<div class="card ink"><p class="tag">結果</p><h3>衝突變少了</h3><p>學生更喜歡彼此、更喜歡上學，成績也進步了。</p></div>
+</div>
+<p class="source">資料來源：Elliot Aronson，拼圖教室（Jigsaw Classroom），1971 年起於美國德州奧斯汀推行</p>
+</section>
+<section id="robbers" class="warm foot">
+<p class="eyebrow">另一個實驗・美國，1954 年夏令營</p>
+<h2>兩隊吵翻天的男生，後來怎麼和好？</h2>
+<div class="row">
+<div class="card"><p class="tag">一開始</p><p>22 位 11～12 歲的男生，分成兩隊參加夏令營。一比賽，兩隊就互相敵視、互罵。</p></div>
+<div class="card ink"><p class="tag">沒有用的方法</p><p>讓兩隊一起吃飯、一起看電影，結果在餐廳裡互丟食物。</p></div>
+<div class="card amber"><p class="tag">有用的方法</p><p>營地的水管被堵住、載食物的卡車發不動，兩隊<span class="hl">只能一起修、一起用繩子拉車</span>。</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">一個需要所有人一起完成的目標，叫做<span class="mark">共同目標</span>。<br>今天的寶箱，就是我們班的共同目標。</p>
+<p class="source">資料來源：Sherif 等人 (1954)，強盜洞實驗（Robbers Cave Experiment）</p>
+</section>
+<section id="discuss">
+<p class="eyebrow">全班討論</p>
+<h2>回想剛剛的三道關卡</h2>
+<div class="col" style="gap:36px">
+<div class="step"><div class="step-n">1</div><p class="lead">發現碎片不夠的時候，你第一個反應是什麼？</p></div>
+<div class="step"><div class="step-n">2</div><p class="lead">開口跟別組借碎片，難不難？實際願意給的組數，跟你們剛才猜的一樣嗎？</p></div>
+<div class="step"><div class="step-n">3</div><p class="lead">被別人幫忙，或幫助別人的時候，你的感覺是什麼？</p></div>
+<div class="step"><div class="step-n">4</div><p class="lead">「們」和「滅」兩組的背面沒有數字。<span class="hl">他們對打開寶箱有幫助嗎？</span></p></div>
+</div>
+</section>
+<section id="philpot" class="fire foot">
+<p class="eyebrow">最後一個研究・2019 年</p>
+<h2>好消息：多數時候，會有人站出來</h2>
+<div class="row" style="gap:80px;align-items:center">
+<div class="col" style="flex:none;width:560px"><p class="num" style="color:#F9D9A6;font-size:200px">9/10</p></div>
+<div class="col grow"><p class="lead">研究者看了英國、荷蘭、南非三個城市的監視器畫面，分析 200 多件街頭衝突。</p><p class="lead">十次裡有九次，至少有一個人出手幫忙。而且旁邊的人越多，越可能有人站出來。</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lead">旁觀者效應不是一定會發生。<b>只要有一個人先開口，其他人就會跟上。</b></p>
+<p class="source">資料來源：Philpot 等人 (2019), American Psychologist, 75(1)</p>
+</section>
+<section id="landmine" class="dark">
+<p class="eyebrow">回到真實生活</p>
+<h2>你聽過最不舒服的一句話</h2>
+<div class="row">
+<div class="card"><h3>匿名寫下來</h3><p>在分組或群組裡，你聽過哪一句話讓你很不舒服？</p></div>
+<div class="card amber"><h3>只寫那句話</h3><p>不寫是誰說的，<br>也不寫發生了什麼事。</p></div>
+<div class="card ink"><h3>全班一起想</h3><p>老師抽 1～2 張：<br>可以怎麼回？如果一開始換個說法呢？</p></div>
+</div>
+</section>
+<section id="thanks" class="warm">
+<p class="eyebrow">感謝小卡</p>
+<h2>「我想感謝＿＿＿，因為……」</h2>
+<p class="lead" style="margin:0 0 40px">寫出對方做過的<span class="hl">具體事情</span>。可以是今天的闖關，也可以是這兩週的相處。</p>
+<div class="row">
+<div class="card amber"><h3>情緒穩定器</h3><p>大家很急的時候，<br>讓大家冷靜下來的人</p></div>
+<div class="card amber"><h3>默默補位者</h3><p>沒有人做的事，<br>他默默把它做好</p></div>
+<div class="card amber"><h3>傾聽接納者</h3><p>認真聽別人說話，<br>不嘲笑別人的想法</p></div>
+</div>
+<div class="spacer"></div>
+<p>想不到？翻開上週的歷程觀察紀錄卡，看看你寫下的「對團隊有幫助的事」。</p>
+</section>
+<section id="poster" class="fire">
+<p class="eyebrow">把今天學到的，加到上週的海報上</p>
+<h2>團隊合作小撇步・新增</h2>
+<div class="col" style="gap:28px">
+<p class="lead">＋ 先接住心情，再說清楚誰、做什麼、什麼時候</p>
+<p class="lead">＋ 打字看不到語氣，所以要把心情寫出來</p>
+<p class="lead">＋ 需要幫忙，就直接、有禮貌地開口</p>
+<p class="lead">＋ 群組冒煙時，可以當那個先開口的人</p>
+<p class="lead">＋ ＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
+</div>
+</section>
+<section id="sources" class="dark">
+<p class="eyebrow">參考資料</p>
+<h2>本堂課介紹的研究</h2>
+<div class="col" style="gap:18px;font-size:24px">
+<p style="font-size:24px">Latané, B., &amp; Darley, J. M. (1968). Group inhibition of bystander intervention in emergencies. <i>Journal of Personality and Social Psychology, 10</i>(3), 215–221.</p>
+<p style="font-size:24px">Markey, P. M. (2000). Bystander intervention in computer-mediated communication. <i>Computers in Human Behavior, 16</i>(2), 183–188.</p>
+<p style="font-size:24px">Newton, E. (1990). The rocky road from actions to intentions. Doctoral dissertation, Stanford University.</p>
+<p style="font-size:24px">Kruger, J., Epley, N., Parker, J., &amp; Ng, Z.-W. (2005). Egocentrism over e-mail. <i>Journal of Personality and Social Psychology, 89</i>(6), 925–936.</p>
+<p style="font-size:24px">Flynn, F. J., &amp; Lake, V. K. B. (2008). If you need help, just ask. <i>Journal of Personality and Social Psychology, 95</i>(1), 128–143.</p>
+<p style="font-size:24px">Aronson, E. The Jigsaw Classroom（jigsaw.org）.</p>
+<p style="font-size:24px">Sherif, M., et al. (1954/1961). Intergroup conflict and cooperation: The Robbers Cave experiment.</p>
+<p style="font-size:24px">Philpot, R., et al. (2020). Would I be helped? <i>American Psychologist, 75</i>(1), 66–75.</p>
+</div>
+</section>
+</div></div>
+<div id="progress"></div>
+<div id="ctrl">
+<button id="btnPrev" type="button" aria-label="上一步">◀</button>
+<span id="pageNo"></span>
+<button id="btnNext" type="button" aria-label="下一步">▶</button>
+<button id="btnFull" type="button" title="全螢幕（F）">全螢幕</button>
+</div>
+<script>
+{
+const deck = document.getElementById('deck');
+const slides = [...deck.children];
+const ctrl = document.getElementById('ctrl');
+const pageNo = document.getElementById('pageNo');
+const progress = document.getElementById('progress');
+let cur = 0;
+let scale = 1;
+
+function fit() {
+  const w = window.innerWidth, h = window.innerHeight;
+  scale = Math.min(w / 1920, h / 1080);
+  const x = (w - 1920 * scale) / 2, y = (h - 1080 * scale) / 2;
+  deck.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+  window.__deckScale = scale;
+}
+window.addEventListener('resize', fit);
+fit();
+
+const frags = s => [...s.querySelectorAll('.fragment')];
+
+function show(i, allFrags) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides[cur].classList.remove('active');
+  cur = i;
+  const s = slides[cur];
+  frags(s).forEach(f => f.classList.toggle('visible', !!allFrags));
+  s.classList.add('active');
+  pageNo.textContent = (cur + 1) + ' / ' + slides.length;
+  progress.style.width = ((cur + 1) / slides.length * 100) + '%';
+  if (location.hash !== '#' + (cur + 1)) history.replaceState(null, '', '#' + (cur + 1));
+  document.dispatchEvent(new CustomEvent('slidechange', { detail: s.id }));
+}
+
+function next() {
+  const hidden = frags(slides[cur]).filter(f => !f.classList.contains('visible'));
+  if (hidden.length) {
+    const idx = hidden[0].dataset.fragmentIndex;
+    (idx ? hidden.filter(f => f.dataset.fragmentIndex === idx) : [hidden[0]]).forEach(f => f.classList.add('visible'));
+    return;
+  }
+  if (cur < slides.length - 1) show(cur + 1, false);
+}
+function prev() {
+  const vis = frags(slides[cur]).filter(f => f.classList.contains('visible'));
+  if (vis.length) {
+    const idx = vis[vis.length - 1].dataset.fragmentIndex;
+    (idx ? vis.filter(f => f.dataset.fragmentIndex === idx) : [vis[vis.length - 1]]).forEach(f => f.classList.remove('visible'));
+    return;
+  }
+  if (cur > 0) show(cur - 1, true);
+}
+function toggleFull() {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  } catch (e) {}
+}
+
+document.getElementById('btnPrev').addEventListener('click', prev);
+document.getElementById('btnNext').addEventListener('click', next);
+document.getElementById('btnFull').addEventListener('click', toggleFull);
+
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const onButton = e.target.closest && e.target.closest('button');
+  const k = e.key;
+  if (onButton && (k === ' ' || k === 'Enter')) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === 'Home') show(0, false);
+  else if (k === 'End') show(slides.length - 1, false);
+  else if (k === 'f' || k === 'F') toggleFull();
+});
+
+let idleTimer;
+function wake() {
+  ctrl.classList.remove('idle');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => ctrl.classList.add('idle'), 2500);
+}
+document.addEventListener('pointermove', wake);
+document.addEventListener('pointerdown', wake);
+wake();
+
+window.addEventListener('hashchange', () => {
+  const n = parseInt(location.hash.slice(1), 10);
+  if (n && n - 1 !== cur) show(n - 1, false);
+});
+
+const start = parseInt(location.hash.slice(1), 10);
+slides[0].classList.add('active');
+show(start ? start - 1 : 0, false);
+}
+
+/* ===== 投票頁：拖曳排名 ===== */
+{
+const DATA = [
+  { id: 'a', tag: '情況 A', txt: '自己一個人時' },
+  { id: 'b', tag: '情況 B', txt: '三個人在一起時' },
+  { id: 'c', tag: '情況 C', txt: '三個人，但旁邊兩人刻意不理會時' }
+];
+const START = ['b', 'c', 'a'];
+const list = document.getElementById('rkList');
+const board = list.closest('.rk-board');
+const hint = document.getElementById('rkHint');
+const lockBtn = document.getElementById('rkLock');
+let order = START.slice();
+let locked = false;
+let touched = false;
+
+function render() {
+  list.innerHTML = order.map((id, i) => {
+    const d = DATA.find(x => x.id === id);
+    return '<li class="rk-item" data-id="' + d.id + '" aria-label="第' + (i + 1) + '名：' + d.tag + ' ' + d.txt + '">' +
+      '<span class="rk-grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
+      '<p class="rk-tag">' + d.tag + '</p><p class="rk-txt">' + d.txt + '</p>' +
+      '<span class="rk-arrows"><button type="button" data-move="-1" aria-label="往上移"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+      '<button type="button" data-move="1" aria-label="往下移"' + (i === order.length - 1 ? ' disabled' : '') + '>▼</button></span></li>';
+  }).join('');
+  updateClassRank();
+}
+
+function updateClassRank() {
+  const el = document.getElementById('classRank');
+  if (!el) return;
+  if (!touched && !locked) { el.textContent = ''; return; }
+  el.textContent = '你們班的排名：' + order.map(id => DATA.find(x => x.id === id).tag).join(' → ');
+}
+
+list.addEventListener('click', e => {
+  const b = e.target.closest('button[data-move]');
+  if (!b || locked) return;
+  const id = b.closest('.rk-item').dataset.id;
+  const i = order.indexOf(id), j = i + Number(b.dataset.move);
+  if (j < 0 || j >= order.length) return;
+  [order[i], order[j]] = [order[j], order[i]];
+  touched = true;
+  render();
+  const again = list.querySelector('[data-id="' + id + '"] button[data-move="' + b.dataset.move + '"]');
+  if (again && !again.disabled) again.focus();
+});
+
+let drag = null;
+list.addEventListener('pointerdown', e => {
+  if (locked || e.target.closest('button')) return;
+  const el = e.target.closest('.rk-item');
+  if (!el) return;
+  e.preventDefault();
+  el.setPointerCapture(e.pointerId);
+  const items = [...list.children];
+  drag = { el, startY: e.clientY, from: items.indexOf(el), to: items.indexOf(el),
+    rects: items.map(x => x.getBoundingClientRect()), items };
+  el.classList.add('drag');
+});
+list.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const s = window.__deckScale || 1;
+  const dy = e.clientY - drag.startY;
+  drag.el.style.transform = 'translateY(' + (dy / s) + 'px)';
+  const r = drag.rects[drag.from];
+  const mid = r.top + r.height / 2 + dy;
+  let to = 0;
+  drag.rects.forEach((rc, k) => { if (k !== drag.from && rc.top + rc.height / 2 < mid) to++; });
+  drag.to = to;
+  const step = drag.rects.length > 1 ? (drag.rects[1].top - drag.rects[0].top) / s : r.height / s;
+  drag.items.forEach((it, k) => {
+    if (it === drag.el) return;
+    it.classList.add('settle');
+    let shift = 0;
+    if (drag.from < to && k > drag.from && k <= to) shift = -step;
+    if (drag.from > to && k < drag.from && k >= to) shift = step;
+    it.style.transform = shift ? 'translateY(' + shift + 'px)' : '';
+  });
+});
+function end() {
+  if (!drag) return;
+  if (drag.to !== drag.from) touched = true;
+  const id = order[drag.from];
+  order.splice(drag.from, 1);
+  order.splice(drag.to, 0, id);
+  drag = null;
+  render();
+}
+list.addEventListener('pointerup', end);
+list.addEventListener('pointercancel', end);
+
+document.getElementById('rkReset').addEventListener('click', () => {
+  locked = false; touched = false;
+  board.classList.remove('locked');
+  lockBtn.textContent = '鎖定全班答案';
+  hint.textContent = '按住卡片上下拖曳，或點右側箭頭調整順序。';
+  order = START.slice();
+  render();
+});
+lockBtn.addEventListener('click', () => {
+  locked = !locked;
+  board.classList.toggle('locked', locked);
+  lockBtn.textContent = locked ? '解除鎖定' : '鎖定全班答案';
+  hint.textContent = locked ? '全班的答案已鎖定，下一頁揭曉真實結果！' : '按住卡片上下拖曳，或點右側箭頭調整順序。';
+  updateClassRank();
+});
+
+render();
+}
+
+</script>
+</body>
+</html>
