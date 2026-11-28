@@ -164,13 +164,28 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 #deck .tag { color: #1F2430; }
 
 /* ===== 情境卡點擊放大 ===== */
-#deck .grid3 img { cursor: zoom-in; transition: transform .15s ease, box-shadow .15s ease; }
+#deck .grid3 img, #deck img.zoomable { cursor: zoom-in; transition: transform .15s ease, box-shadow .15s ease; }
 #deck .grid3 img:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
 #lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(17,19,24,.88); display: none; align-items: center; justify-content: center; cursor: zoom-out; }
 #lightbox.show { display: flex; animation: lbIn .2s ease both; }
 #lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5); cursor: default; }
 @keyframes lbIn { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #lightbox.show { animation: none; } #deck .grid3 img { transition: none; } }
+
+/* ===== 敲桌猜歌播放器 ===== */
+.tp-tabs { display: flex; gap: 16px; margin: 0 0 32px; }
+.tp-tab { height: 64px; padding: 0 36px; border-radius: 999px; border: 3px solid rgba(251,246,238,.5); background: transparent; color: #FBF6EE; font: 700 28px/1 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; cursor: pointer; }
+.tp-tab.active { background: #FBF6EE; border-color: #FBF6EE; color: #B8341C; }
+.tp-tiles { display: flex; flex-direction: column; gap: 28px; min-height: 292px; padding-top: 12px; }
+.tp-row { display: flex; align-items: flex-end; }
+.tp-tile { width: 120px; height: 120px; border-radius: 22px; background: rgba(251,246,238,.22); border: 4px solid rgba(251,246,238,.55); flex: none; }
+.tp-tile.played { background: rgba(242,169,59,.55); border-color: #F2A93B; }
+.tp-tile.hit { animation: tpJump .32s cubic-bezier(.2,.8,.3,1); background: #F2A93B; border-color: #FBF6EE; }
+@keyframes tpJump { 0% { transform: translateY(0); } 35% { transform: translateY(-40px); } 100% { transform: translateY(0); } }
+.tp-bar { display: flex; gap: 20px; align-items: center; margin-top: 40px; }
+.tp-bar .rk-btn:disabled { opacity: .4; cursor: default; }
+.tp-answer { margin: 0 0 0 12px; font-size: 44px; font-weight: 900; color: #FBF6EE !important; }
+@media (prefers-reduced-motion: reduce) { .tp-tile.hit { animation: none; } }
 
 </style>
 </head>
@@ -228,12 +243,12 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 </section>
 <section id="smoke-vote" class="fire">
 <p class="eyebrow">全班投票</p>
-<h2 style="margin:0 0 40px">你猜：哪一種情況，最快有人去報告？</h2>
+<h2 style="margin:0 0 40px">你猜：哪一種情況，去報告的人比例最高？</h2>
 <div class="rk-board interactive">
 <div class="rk-ranks">
-<div class="rk-rank"><b>1</b><span>最快去報告</span></div>
-<div class="rk-rank"><b>2</b><span>第二快</span></div>
-<div class="rk-rank"><b>3</b><span>最慢去報告</span></div>
+<div class="rk-rank"><b>1</b><span>比例最高</span></div>
+<div class="rk-rank"><b>2</b><span>第二高</span></div>
+<div class="rk-rank"><b>3</b><span>比例最低</span></div>
 </div>
 <ul class="rk-list" id="rkList" aria-label="三種情況的排名，可拖曳調整"></ul>
 </div>
@@ -309,7 +324,7 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <p class="chat-head">運動會進場練習（26）</p>
 <div class="chat-body">
 <div class="msg"><div class="avatar b">安</div><div class="msg-col"><p class="msg-name">小安</p><p class="msg-text">可以啊，我明天早上去借！</p></div></div>
-<div class="msg"><div class="avatar">凱</div><div class="msg-col"><p class="msg-name">阿凱</p><p class="msg-text" style="font-size:56px;font-weight:900">喔。</p></div></div>
+<div class="msg"><div class="avatar">凱</div><div class="msg-col"><p class="msg-name">阿凱</p><p class="msg-text" style="font-size:56px;font-weight:900">好。</p></div></div>
 </div>
 </div>
 <div class="col grow">
@@ -319,15 +334,21 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 </div>
 </section>
 <section id="tap-game" class="fire">
-<p class="eyebrow">親身體驗・1 分鐘小實驗</p>
-<h2>敲桌猜歌</h2>
-<div class="row">
-<div class="col grow">
-<div class="step"><div class="step-n">1</div><p class="lead">兩人一組，一人當「敲的人」，一人當「猜的人」。</p></div>
-<div class="step"><div class="step-n">2</div><p class="lead">敲的人從下面選一首歌，心裡默唱，只用手指在桌上敲出節奏。</p></div>
-<div class="step"><div class="step-n">3</div><p class="lead">敲之前，先在心裡猜：<br>對方猜得出來嗎？</p></div>
+<p class="eyebrow">親身體驗・敲桌猜歌</p>
+<h2 style="margin:0 0 24px">老師敲，全班猜：這是哪一首歌？</h2>
+<p class="lead" style="margin:0 0 40px">只聽敲擊聲，在心裡猜歌名，先不要說出來！</p>
+<div class="tp interactive">
+<div class="tp-tabs" role="tablist">
+<button class="tp-tab active" type="button" data-song="0" role="tab" aria-selected="true">挑戰一</button>
+<button class="tp-tab" type="button" data-song="1" role="tab" aria-selected="false">挑戰二</button>
 </div>
-<div class="card amber" style="flex:none;width:520px;background:#FBF6EE"><h3 style="color:#1F2430">歌單</h3><p style="color:#3F4350">生日快樂歌<br>小星星<br>兩隻老虎<br>倫敦鐵橋垮下來<br>王老先生有塊地</p></div>
+<div class="tp-tiles" id="tpTiles" aria-hidden="true"></div>
+<div class="tp-bar">
+<button class="rk-btn lock" id="tpPlay" type="button">▶ 播放敲擊聲</button>
+<button class="rk-btn" id="tpReveal" type="button">揭曉答案</button>
+<button class="rk-btn" id="tpMelody" type="button" disabled>♪ 敲的人腦中聽到的</button>
+<p class="tp-answer" id="tpAnswer" aria-live="polite"></p>
+</div>
 </div>
 </section>
 <section id="tap-result" class="dark foot">
@@ -354,11 +375,27 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <p class="eyebrow">消防隊守則</p>
 <h2>要撲滅群組的火，回覆要做到兩件事</h2>
 <div class="row">
-<div class="card amber rise" style="background:#FBF6EE"><p class="num-s">1</p><h3 style="color:#1F2430;margin-top:16px">接住對方的心情</h3><p style="color:#3F4350">把你看見的心情說出來：<br>「你一定很急」<br>「你也做得很辛苦」</p></div>
+<div class="card amber rise" style="background:#FBF6EE"><p class="num-s">1</p><h3 style="color:#1F2430;margin-top:16px">承接對方的心情</h3><p style="color:#3F4350">把你看見的心情說出來：<br>「你一定很急」<br>「你也做得很辛苦」</p></div>
 <div class="card amber rise d1" style="background:#FBF6EE"><p class="num-s">2</p><h3 style="color:#1F2430;margin-top:16px">讓事情可以繼續下去</h3><p style="color:#3F4350">說清楚接下來<br><b>誰</b>、做<b>什麼</b>、<b>什麼時候</b>完成</p></div>
 </div>
 <div class="spacer"></div>
 <p class="lead">還記得嗎？先處理心情，再處理事情。</p>
+</section>
+<section id="accept-demo" class="warm">
+<p class="eyebrow">示範・什麼是「承接對方的心情」？</p>
+<h2 style="margin:0 0 40px">先讓對方知道：你的心情，我收到了</h2>
+<div class="row">
+<div class="col grow" style="gap:28px">
+<div class="bubble bad"><p class="who">小美在群組說</p>「我畫了一整個晚上，結果老師說要重畫。」</div>
+<div class="card amber fragment" style="flex:none"><h3>承接的說法</h3><p class="lead" style="margin:0 0 12px">「畫了一整個晚上還要重畫，一定很失望吧。」</p><p>說出<b>發生的事</b>＋說出<b>他的心情</b></p></div>
+</div>
+<div class="col" style="width:700px;flex:none;gap:16px">
+<p class="lead" style="font-weight:700">這樣還沒有承接：</p>
+<div class="card ink" style="flex:none;display:flex;align-items:center;gap:20px;padding:24px 32px"><p class="tag" style="margin:0;flex:none">否定心情</p><p>「重畫就重畫啊，又沒什麼。」</p></div>
+<div class="card ink" style="flex:none;display:flex;align-items:center;gap:20px;padding:24px 32px"><p class="tag" style="margin:0;flex:none">急著講道理</p><p>「至少老師有認真看啊。」</p></div>
+<div class="card ink" style="flex:none;display:flex;align-items:center;gap:20px;padding:24px 32px"><p class="tag" style="margin:0;flex:none">把話題搶走</p><p>「我上次也被退了三次！」</p></div>
+</div>
+</div>
 </section>
 <section id="fake-fire" class="warm">
 <p class="eyebrow">練習判斷・這些回覆能滅火嗎？</p>
@@ -382,12 +419,17 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <p class="lead"><span class="hl">每一組都完成</span>，全班才能一起打開寶箱。</p>
 </section>
 <section id="g1-steps">
+<div class="row" style="height:824px;gap:64px">
+<div class="col grow" style="gap:0">
 <p class="eyebrow">關卡一・群組救火</p>
 <h2>每組抽一張群組救火情境卡</h2>
-<div class="col" style="gap:40px">
-<div class="step rise"><div class="step-n">1</div><div class="grow"><h3>讀情境、猜心情</h3><p>群組裡每個人心裡在想什麼？為什麼會這樣說？</p></div><p class="step-time">5 分鐘</p></div>
-<div class="step rise d1"><div class="step-n">2</div><div class="grow"><h3>寫一則暖暖的回覆</h3><p>全組合寫一則要傳到群組的話，檢查兩個滅火條件</p></div><p class="step-time">6 分鐘</p></div>
-<div class="step rise d2"><div class="step-n">3</div><div class="grow"><h3>前往消防站闖關</h3><p>帶著回覆單到空著的消防站，派一位組員念出回覆</p></div><p class="step-time">12 分鐘</p></div>
+<div class="col" style="gap:48px">
+<div class="step rise"><div class="step-n">1</div><div class="grow"><h3>讀情境、猜心情</h3><p>群組裡每個人心裡在想什麼？<br>為什麼會這樣說？</p></div></div>
+<div class="step rise d1"><div class="step-n">2</div><div class="grow"><h3>寫一則暖暖的回覆</h3><p>全組合寫一則要傳到群組的話，<br>檢查兩個滅火條件</p></div></div>
+<div class="step rise d2"><div class="step-n">3</div><div class="grow"><h3>前往消防站闖關</h3><p>帶著回覆單到空著的消防站，<br>派一位組員念出回覆</p></div></div>
+</div>
+</div>
+<img class="zoomable" src="img/worksheet.png" alt="消防隊回覆單：讀情境猜心情表格、暖暖的回覆、兩個滅火條件勾選、消防站闖關紀錄" style="width:582px;height:824px;object-fit:contain;flex:none;border-radius:12px;box-shadow:0 8px 30px rgba(31,36,48,.18)">
 </div>
 </section>
 <section id="g1-sheet" class="warm">
@@ -396,7 +438,7 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <div class="row">
 <div class="card"><h3>猜每個人的心情</h3><p>每一列寫一個人物。<br><span class="hl">最後一列固定寫：<br>「群組裡沒說話的人」</span><br>他們在想什麼？為什麼不說話？</p></div>
 <div class="card amber"><h3>找出點火的那句話</h3><p>哪一句話讓火燒起來？<br>如果一開始換個說法，<br>會怎麼說？</p></div>
-<div class="card ink"><h3>寫回覆，再自我檢查</h3><p>寫好後勾選：<br>□ 有接住對方的心情<br>□ 有讓事情可以繼續下去</p></div>
+<div class="card ink"><h3>寫回覆，再自我檢查</h3><p>寫好後勾選：<br>□ 有承接對方的心情<br>□ 有讓事情可以繼續下去</p></div>
 </div>
 </section>
 <section id="g1-station" class="dark">
@@ -406,7 +448,7 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <div class="col grow">
 <div class="step"><div class="step-n">1</div><p class="lead">派一位組員念出回覆，關主會扮演群組裡的人回應你們。</p></div>
 <div class="step"><div class="step-n">2</div><p class="lead">兩個條件都做到，關主會<span class="hl">再回一句</span>。全組討論 2 分鐘，再回應一次。</p></div>
-<div class="step"><div class="step-n">3</div><p class="lead">這次也接住了，火才真的熄滅，拿到拼圖信封。</p></div>
+<div class="step"><div class="step-n">3</div><p class="lead">這次也成功承接了，火才真的熄滅，拿到拼圖信封。</p></div>
 </div>
 <div class="card" style="flex:none;width:520px"><h3>還沒過關？</h3><p>關主會給提示，修改後再挑戰。</p><h3 style="margin-top:32px">提早過關？</h3><p>到其他消防站觀摩，<br>或幫還沒過關的組別想點子。</p></div>
 </div>
@@ -528,7 +570,7 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <p class="eyebrow">把今天學到的，加到上週的海報上</p>
 <h2>團隊合作小撇步・新增</h2>
 <div class="col" style="gap:28px">
-<p class="lead">＋ 先接住心情，再說清楚誰、做什麼、什麼時候</p>
+<p class="lead">＋ 先承接心情，再說清楚誰、做什麼、什麼時候</p>
 <p class="lead">＋ 打字看不到語氣，所以要把心情寫出來</p>
 <p class="lead">＋ 需要幫忙，就直接、有禮貌地開口</p>
 <p class="lead">＋ 群組冒煙時，可以當那個先開口的人</p>
@@ -769,7 +811,7 @@ render();
 {
 const lb = document.getElementById('lightbox');
 const lbImg = lb.querySelector('img');
-document.querySelectorAll('#deck .grid3 img').forEach(img => {
+document.querySelectorAll('#deck .grid3 img, #deck img.zoomable').forEach(img => {
   img.addEventListener('click', e => {
     e.stopPropagation();
     lbImg.src = img.src;
@@ -787,6 +829,117 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape') lb.classList.remove('show');
   }
 }, true);
+}
+
+/* ===== 敲桌猜歌播放器 ===== */
+{
+const NOTE = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25, D5: 587.33 };
+const SONGS = [
+  { name: '小星星', bpm: 100, rows: [
+    [['C4',1],['C4',1],['G4',1],['G4',1],['A4',1],['A4',1],['G4',2]],
+    [['F4',1],['F4',1],['E4',1],['E4',1],['D4',1],['D4',1],['C4',2]] ] },
+  { name: '生日快樂歌', bpm: 104, rows: [
+    [['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2]],
+    [['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2]] ] }
+];
+const tilesEl = document.getElementById('tpTiles');
+const playBtn = document.getElementById('tpPlay');
+const revealBtn = document.getElementById('tpReveal');
+const melodyBtn = document.getElementById('tpMelody');
+const answerEl = document.getElementById('tpAnswer');
+const tabs = [...document.querySelectorAll('.tp-tab')];
+let song = 0, ctx = null, busy = false, timers = [];
+
+function drawTiles() {
+  tilesEl.innerHTML = SONGS[song].rows.map(row =>
+    '<div class="tp-row">' + row.map(([, d]) =>
+      '<div class="tp-tile" style="margin-right:' + Math.max(10, Math.round(14 + (d - 1) * 56)) + 'px"></div>').join('') +
+    '</div>').join('');
+}
+function notes() { return SONGS[song].rows.flat(); }
+function audio() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+function knock(t) {
+  const c = ctx;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(170, t);
+  o.frequency.exponentialRampToValueAtTime(70, t + 0.09);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.9, t + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+  o.connect(g).connect(c.destination);
+  o.start(t); o.stop(t + 0.16);
+  const len = Math.floor(c.sampleRate * 0.04);
+  const buf = c.createBuffer(1, len, c.sampleRate);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const n = c.createBufferSource(); n.buffer = buf;
+  const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.9;
+  const ng = c.createGain(); ng.gain.value = 0.55;
+  n.connect(bp).connect(ng).connect(c.destination);
+  n.start(t);
+}
+function tone(t, f, dur) {
+  const c = ctx;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = 'triangle'; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.45, t + 0.02);
+  g.gain.setValueAtTime(0.45, t + Math.max(0.03, dur * 0.75));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.95);
+  o.connect(g).connect(c.destination);
+  o.start(t); o.stop(t + dur);
+}
+function stop() {
+  timers.forEach(clearTimeout); timers = [];
+  busy = false;
+  playBtn.disabled = false; playBtn.textContent = '▶ 播放敲擊聲';
+  melodyBtn.disabled = !answerEl.textContent;
+}
+function run(withMelody) {
+  if (busy) return;
+  const c = audio();
+  busy = true;
+  playBtn.disabled = true; melodyBtn.disabled = true;
+  playBtn.textContent = '播放中……';
+  drawTiles();
+  const tiles = [...tilesEl.querySelectorAll('.tp-tile')];
+  const beat = 60 / SONGS[song].bpm;
+  const t0 = c.currentTime + 0.25;
+  let t = 0;
+  notes().forEach(([n, d], i) => {
+    const at = t0 + t * beat;
+    if (withMelody) tone(at, NOTE[n], d * beat); else knock(at);
+    timers.push(setTimeout(() => {
+      const el = tiles[i];
+      el.classList.remove('hit'); void el.offsetWidth;
+      el.classList.add('hit', 'played');
+    }, (at - c.currentTime) * 1000));
+    t += d;
+  });
+  timers.push(setTimeout(stop, (t0 - c.currentTime + t * beat + 0.3) * 1000));
+}
+function selectSong(i) {
+  stop();
+  song = i;
+  tabs.forEach((b, k) => { b.classList.toggle('active', k === i); b.setAttribute('aria-selected', k === i); });
+  answerEl.textContent = '';
+  melodyBtn.disabled = true;
+  drawTiles();
+}
+tabs.forEach((b, i) => b.addEventListener('click', () => selectSong(i)));
+playBtn.addEventListener('click', () => run(false));
+melodyBtn.addEventListener('click', () => run(true));
+revealBtn.addEventListener('click', () => {
+  answerEl.textContent = '答案：' + SONGS[song].name;
+  if (!busy) melodyBtn.disabled = false;
+});
+document.addEventListener('slidechange', () => { if (busy) stop(); });
+drawTiles();
 }
 
 </script>
