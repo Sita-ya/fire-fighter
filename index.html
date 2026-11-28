@@ -163,6 +163,15 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 #deck .tag { width: fit-content; }
 #deck .tag { color: #1F2430; }
 
+/* ===== 情境卡點擊放大 ===== */
+#deck .grid3 img { cursor: zoom-in; transition: transform .15s ease, box-shadow .15s ease; }
+#deck .grid3 img:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+#lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(17,19,24,.88); display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+#lightbox.show { display: flex; animation: lbIn .2s ease both; }
+#lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5); cursor: default; }
+@keyframes lbIn { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #lightbox.show { animation: none; } #deck .grid3 img { transition: none; } }
+
 </style>
 </head>
 <body>
@@ -542,6 +551,7 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 </section>
 </div></div>
 <div id="progress"></div>
+<div id="lightbox" role="dialog" aria-label="情境卡放大檢視"><img alt=""></div>
 <div id="ctrl">
 <button id="btnPrev" type="button" aria-label="上一步">◀</button>
 <span id="pageNo"></span>
@@ -753,6 +763,30 @@ lockBtn.addEventListener('click', () => {
 });
 
 render();
+}
+
+/* ===== 情境卡點擊放大 ===== */
+{
+const lb = document.getElementById('lightbox');
+const lbImg = lb.querySelector('img');
+document.querySelectorAll('#deck .grid3 img').forEach(img => {
+  img.addEventListener('click', e => {
+    e.stopPropagation();
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lb.classList.add('show');
+  });
+});
+lb.addEventListener('click', e => {
+  if (e.target === lb) lb.classList.remove('show');
+});
+document.addEventListener('keydown', e => {
+  if (lb.classList.contains('show')) {
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    if (e.key === 'Escape') lb.classList.remove('show');
+  }
+}, true);
 }
 
 </script>
