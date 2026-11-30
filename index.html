@@ -114,6 +114,8 @@ section.fire .source { color: #F9D9A6; }
 .msg-col { display: flex; flex-direction: column; }
 .msg-wrap { display: flex; gap: 16px; align-items: flex-end; }
 
+section.fire .card .num-s { color: #B8341C; }
+
 /* ===== 播放器 ===== */
 html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 #stage { position: fixed; inset: 0; overflow: hidden; }
@@ -187,6 +189,18 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 .tp-answer { margin: 0 0 0 12px; font-size: 44px; font-weight: 900; color: #FBF6EE !important; }
 @media (prefers-reduced-motion: reduce) { .tp-tile.hit { animation: none; } }
 
+/* ===== 關卡二計時器與鷹架提示 ===== */
+.g2-timer { position: absolute; right: 128px; top: 112px; display: flex; align-items: center; gap: 12px; }
+.g2-time { margin: 0 12px 0 0; font-family: 'Oswald', 'Noto Sans TC', sans-serif; font-size: 72px; font-weight: 700; line-height: 1; color: #B8341C !important; font-variant-numeric: tabular-nums; min-width: 190px; text-align: right; }
+.g2-time.over { color: #1F2430 !important; }
+.g2-btn { height: 56px; padding: 0 24px; border-radius: 999px; border: 3px solid #1F2430; background: transparent; color: #1F2430; font: 700 24px/1 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; cursor: pointer; }
+.g2-btn.lock { background: #B8341C; border-color: #B8341C; color: #FBF6EE; }
+.g2-btn:focus-visible { outline: 4px solid #F2A93B; outline-offset: 3px; }
+.g2-hint { position: absolute; left: 128px; right: 128px; bottom: 28px; background: #F2A93B; color: #1F2430; border-radius: 20px; padding: 18px 32px; font-size: 32px; font-weight: 700; line-height: 1.4; display: none; cursor: pointer; box-shadow: 0 10px 30px rgba(31,36,48,.25); }
+.g2-hint.show { display: block; animation: hintIn .35s ease both; }
+@keyframes hintIn { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .g2-hint.show { animation: none; } }
+
 </style>
 </head>
 <body>
@@ -218,7 +232,7 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <div class="card amber rise d2"><h3>施工期</h3><p>隨時注意隊友的狀況</p></div>
 </div>
 <div class="spacer"></div>
-<p class="lead">今天反過來：<span class="hl">可以交流，但只能「打字（寫字）」</span>。<br>你們覺得會比上周來得容易，還是更加困難？</p>
+<p class="lead">今天反過來：<span class="hl">可以交流，但只能透過網路上的訊息交流</span>。<br>你們覺得會比上週來得容易，還是更加困難？</p>
 </section>
 <section id="q-smoke" class="dark">
 <p class="eyebrow">想像一下</p>
@@ -293,11 +307,11 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <div class="card amber rise d1"><h3>但只要叫出名字</h3><p>發問時直接點名某一個人，<span style="color:#b8341c"><b>很快就有人回</b></span>，<br>人多人少幾乎沒差別。</p></div>
 </div>
 <div class="spacer"></div>
-<p class="lead" style="transform:translate(0, -33px)">我們班如果有群組，總共會有幾個人？<br>若有人在群組裡吵架時，其他人會做什麼？</p>
+<p class="lead" style="transform:translate(0, -33px)">我們班如果有群組，當有人在群組裡吵架時，<br>其他人會做什麼？</p>
 <p class="source">資料來源：Markey (2000), Computers in Human Behavior, 16(2)</p>
 </section>
 <section id="chat-try-1" class="warm">
-<p class="eyebrow">換你試試看・群組模擬（一）</p>
+<p class="eyebrow">群組模擬（一）</p>
 <h2 style="margin:0 0 32px">群組裡跳出一則訊息……</h2>
 <div class="row">
 <div class="chat">
@@ -317,7 +331,7 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 </div>
 </section>
 <section id="chat-try-2" class="warm">
-<p class="eyebrow">換你試試看・群組模擬（二）</p>
+<p class="eyebrow">群組模擬（二）</p>
 <h2 style="margin:0 0 32px">阿凱回了一個字</h2>
 <div class="row">
 <div class="chat">
@@ -334,7 +348,7 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 </div>
 </section>
 <section id="tap-game" class="fire">
-<p class="eyebrow">親身體驗・敲桌猜歌</p>
+<p class="eyebrow">敲桌猜歌</p>
 <h2 style="margin:0 0 24px">老師敲，全班猜：這是哪一首歌？</h2>
 <p class="lead" style="margin:0 0 40px">只聽敲擊聲，在心裡猜歌名，先不要說出來！</p>
 <div class="tp interactive">
@@ -365,11 +379,13 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <section id="text-tone" class="warm foot">
 <p class="eyebrow">打字也一樣・2005 年的研究</p>
 <h2>同一句話，用說的和用打的，差很多</h2>
-<p class="lead" style="margin:0 0 48px">研究者請大學生傳一些句子給同伴，有的是認真的，有的是在說反話。收到的人要猜：這句是認真的，還是反話？</p>
-<div class="bar-row"><p class="bar-label">用說的（聽得到語氣）</p><div class="bar-track"><div class="bar-fill" style="width:73%"></div></div><p class="bar-val">73%</p></div>
-<div class="bar-row"><p class="bar-label">用打字傳（看不到語氣）</p><div class="bar-track"><div class="bar-fill amber" style="width:56%"></div></div><p class="bar-val">56%</p></div>
-<p>只有兩個選項，亂猜也有 50%。<span class="hl">打字的猜對率，跟亂猜差不多。</span>而且傳訊息的人都很有把握對方看得懂。</p>
-<p class="source">資料來源：Kruger, Epley, Parker &amp; Ng (2005), Journal of Personality and Social Psychology, 89(6)</p>
+<p class="lead" style="margin:0 0 32px">研究者請大學生以語音或文字，傳送句子給同伴。有的是認真的，有的是在說反話。收到的人要猜：這句是認真的，還是反話？</p>
+<p style="font-weight:700;color:#1F2430;margin:0 0 20px">收到的人猜對的比例：</p>
+<div class="bar-row"><p class="bar-label">聽語音的人</p><div class="bar-track"><div class="bar-fill" style="width:73%"></div></div><p class="bar-val">73%</p></div>
+<div class="bar-row"><p class="bar-label">看文字的人</p><div class="bar-track"><div class="bar-fill amber" style="width:56%"></div></div><p class="bar-val">56%</p></div>
+<p>只有猜對與猜錯兩種答案，等同於亂猜的機率也有 50%。所以<span class="hl">收到文字訊息的人，幾乎等於在亂猜。</span></p>
+<p class="lead" style="margin:28px 0 0">打字時語氣傳不過去，只能靠文字本身。<span class="hl">所以，回覆時要把心情表現出來。</span></p>
+<p class="source">我們傳送訊息時，總會在腦中用自己想要的語氣默念，忘了收訊息的人不一定會這樣讀。</p>
 </section>
 <section id="two-conditions" class="fire">
 <p class="eyebrow">消防隊守則</p>
@@ -379,11 +395,11 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <div class="card amber rise d1" style="background:#FBF6EE"><p class="num-s">2</p><h3 style="color:#1F2430;margin-top:16px">讓事情可以繼續下去</h3><p style="color:#3F4350">說清楚接下來<br><b>誰</b>、做<b>什麼</b>、<b>什麼時候</b>完成</p></div>
 </div>
 <div class="spacer"></div>
-<p class="lead">還記得嗎？先處理心情，再處理事情。</p>
+<h2 style="margin:0">先同理，再處理。</h2>
 </section>
 <section id="accept-demo" class="warm">
 <p class="eyebrow">示範・什麼是「承接對方的心情」？</p>
-<h2 style="margin:0 0 40px">先讓對方知道：你的心情，我收到了</h2>
+<h2 style="margin:0 0 40px">先讓對方知道：你的心情，我理解了</h2>
 <div class="row">
 <div class="col grow" style="gap:28px">
 <div class="bubble bad"><p class="who">小美在群組說</p>「我畫了一整個晚上，結果老師說要重畫。」</div>
@@ -398,7 +414,7 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 </div>
 </section>
 <section id="fake-fire" class="warm">
-<p class="eyebrow">練習判斷・這些回覆能滅火嗎？</p>
+<p class="eyebrow">這些回覆能滅火嗎？</p>
 <div class="bubble bad" style="margin:0 0 40px"><p class="who">運動會進場練習的群組</p>「每次練習都拖到放學，很煩欸。」</div>
 <div class="row">
 <div class="card ink"><p class="tag">說教型</p><p>「你這樣講很不禮貌欸。」</p></div>
@@ -409,11 +425,11 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 </section>
 <section id="mission" class="dark">
 <p class="eyebrow">消防隊出動</p>
-<h2>三道關卡，全班一起闖</h2>
+<h2>三道關卡，需要全班同心協力</h2>
 <div class="row">
-<div class="card rise"><p class="num-s">1</p><h3 style="margin-top:16px">群組救火</h3><p>寫出能滅火的回覆，<br>拿到拼圖信封</p></div>
-<div class="card rise d1"><p class="num-s">2</p><h3 style="margin-top:16px">拼圖求援</h3><p>碎片不夠？<br>向別組開口、互相幫忙</p></div>
-<div class="card rise d2"><p class="num-s">3</p><h3 style="margin-top:16px">開啟寶箱</h3><p>拼出密碼，<br>打開寶箱</p></div>
+<div class="card rise"><p class="num-s">1</p><h3 style="margin-top:16px">群組救火</h3><p>寫出能滅火的回覆，<br>撲滅群組的火</p></div>
+<div class="card rise d1"><p class="num-s">2</p><h3 style="margin-top:16px">拼圖協商</h3><p>只能寫紙條，<br>有捨才有得</p></div>
+<div class="card rise d2"><p class="num-s">3</p><h3 style="margin-top:16px">開啟寶箱</h3><p>四個字拼出一句話，<br>打開寶箱</p></div>
 </div>
 <div class="spacer"></div>
 <p class="lead"><span class="hl">每一組都完成</span>，全班才能一起打開寶箱。</p>
@@ -448,7 +464,7 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <div class="col grow">
 <div class="step"><div class="step-n">1</div><p class="lead">派一位組員念出回覆，關主會扮演群組裡的人回應你們。</p></div>
 <div class="step"><div class="step-n">2</div><p class="lead">兩個條件都做到，關主會<span class="hl">再回一句</span>。全組討論 2 分鐘，再回應一次。</p></div>
-<div class="step"><div class="step-n">3</div><p class="lead">這次也成功承接了，火才真的熄滅，拿到拼圖信封。</p></div>
+<div class="step"><div class="step-n">3</div><p class="lead">這次也成功承接了，火才真的熄滅，過關！</p></div>
 </div>
 <div class="card" style="flex:none;width:520px"><h3>還沒過關？</h3><p>關主會給提示，修改後再挑戰。</p><h3 style="margin-top:32px">提早過關？</h3><p>到其他消防站觀摩，<br>或幫還沒過關的組別想點子。</p></div>
 </div>
@@ -462,14 +478,11 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 </div>
 <div class="card ink" style="flex:none;margin-top:40px"><h3>這兩句，哪一句比較好？為什麼？</h3><p>「沒關係，我幫你做完。」　vs　「你做結論那頁，今晚九點前傳上來，可以嗎？」</p></div>
 </section>
-<section id="q-ask" class="fire">
-<p class="eyebrow">進入下一關之前・先猜猜看</p>
-<p class="big-q">等一下，你們的拼圖碎片會不夠，<br>缺的碎片在別組手上。</p>
-<div class="spacer"></div>
-<p class="lead">如果你去問 5 個組，<br>你覺得會有幾組願意給你？</p>
+<section id="q-ask" class="fire" style="justify-content:center">
+<p class="big-q">第二關，<br>學習取捨與協商</p>
 </section>
 <section id="ask-exp" class="dark foot">
-<p class="eyebrow">真實的實驗・美國哥倫比亞大學，2008 年</p>
+<p class="eyebrow">美國哥倫比亞大學，2008 年</p>
 <h2>我們常常小看了別人願意幫忙的程度</h2>
 <div class="row">
 <div class="card"><h3>實驗怎麼做</h3><p>請大學生到校園裡開口請陌生人幫忙：借手機打電話、幫忙填問卷、帶路去體育館。出發前，先猜要問幾個人才會有人答應。</p></div>
@@ -481,30 +494,37 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <p class="source">資料來源：Flynn &amp; Lake (2008), Journal of Personality and Social Psychology, 95(1)</p>
 </section>
 <section id="g2-rules">
-<p class="eyebrow">關卡二・拼圖求援</p>
-<h2>缺的碎片在別組手上</h2>
-<div class="row">
-<div class="card"><h3>搜救隊長</h3><p>每組派一位搜救隊長去別組交涉，<span class="hl">每 3 分鐘換人</span>，每個人都要當到。</p></div>
-<div class="card amber"><h3>只能用說的</h3><p>不能拿拼圖給對方看，要用說的描述缺的碎片：是字的哪一部分？有哪些筆畫？</p></div>
-<div class="card ink"><h3>互助規則</h3><p>不能直接拿走別組的碎片。想幫忙別組，先問：「需要幫忙嗎？」</p></div>
+<p class="eyebrow">關卡二・拼圖協商</p>
+<h2 style="margin:0 0 48px">四個字，六個組：有捨才有得</h2>
+<div class="row" style="gap:16px;align-items:stretch">
+<div class="card" style="flex:0 0 230px"><p class="num-s">1</p><h3 style="margin-top:16px">領信封</h3></div>
+<svg width="48" height="48" viewBox="0 0 48 48" aria-label="接著" style="flex:none;align-self:center"><path d="M6 24h30M26 12l12 12-12 12" stroke="#B8341C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="card amber"><p class="num-s">2</p><h3 style="margin-top:16px">任務</h3><p>目前有六組，但拼圖只有四個字，各組要開始思考：如何取捨？要和哪一組合作？要如何協商？這一回合，一定會有兩組需要和別組合作。</p></div>
+<svg width="48" height="48" viewBox="0 0 48 48" aria-label="接著" style="flex:none;align-self:center"><path d="M6 24h30M26 12l12 12-12 12" stroke="#B8341C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="card ink"><p class="num-s">3</p><h3 style="margin-top:16px">只能寫紙條</h3><p>模擬網路訊息傳送。組與組之間不能說話，只能寫紙條。每組一次只能送出一張，雙方都寫「成交」才能交換。合併後，組內可以小聲說話。</p></div>
+<svg width="48" height="48" viewBox="0 0 48 48" aria-label="接著" style="flex:none;align-self:center"><path d="M6 24h30M26 12l12 12-12 12" stroke="#B8341C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="card"><p class="num-s">4</p><h3 style="margin-top:16px">全班一起計時</h3><p>標準出勤時間 15 分鐘。先拼完的組別不算獲勝，要齊心協力讓四個組別依序拼出四個字，才算任務成功。</p></div>
 </div>
-<div class="spacer"></div>
-<p class="lead">聽到老師喊「<span class="hl">看一眼</span>」，可以給對方看拼圖一次。</p>
+<div class="g2-timer interactive">
+<p class="g2-time" id="g2Time">15:00</p>
+<button class="g2-btn lock" id="g2Start" type="button">開始</button>
+<button class="g2-btn" id="g2Done" type="button">完成</button>
+<button class="g2-btn" id="g2Reset" type="button">重設</button>
+</div>
+<div class="g2-hint interactive" id="g2Hint" role="status"></div>
 </section>
 <section id="g3" class="fire">
 <p class="eyebrow">關卡三・開啟寶箱</p>
-<h2>把六組的拼圖放在一起</h2>
-<div class="row">
-<div class="col grow"><div class="step"><div class="step-n">1</div><p class="lead">把完成的拼圖貼到黑板上，排出正確的一句話。</p></div></div>
-<div class="col grow"><div class="step"><div class="step-n">2</div><p class="lead">翻到背面，由左到右讀出數字。</p></div></div>
-<div class="col grow"><div class="step"><div class="step-n">3</div><p class="lead">得到四位數密碼，全班一起倒數開箱！</p></div></div>
+<h2>一起滅火！</h2>
+<div class="col" style="gap:48px">
+<div class="step"><div class="step-n">1</div><p class="lead">四組把字正確排列，貼到黑板上。</p></div>
+<div class="step"><div class="step-n">2</div><p class="lead">全班有沒有在時間內完成？</p></div>
+<div class="step"><div class="step-n">3</div><p class="lead">一起倒數！開啟寶箱～</p></div>
 </div>
-<div class="spacer"></div>
-<p class="big-q" style="text-align:center;letter-spacing:0.2em">□ □ □ □</p>
 </section>
 <section id="reveal-jigsaw" class="dark foot">
 <p class="eyebrow">揭曉・剛剛的拼圖從哪裡來？</p>
-<h2>你們剛剛玩的，是一個真實的教學方法</h2>
+<h2>我們剛剛玩的，是一個真實的教學方法</h2>
 <div class="row">
 <div class="card"><p class="tag">1971 年・美國德州</p><h3>教室裡吵個不停</h3><p>一所學校的學生來自不同族群，第一次同班。大家互相比較、互相嘲笑，常常起衝突。</p></div>
 <div class="card amber"><p class="tag">心理學家的方法</p><h3>拼圖教室</h3><p>每個人只拿到一部分資料，一定要聽別人說、互相幫忙，才拼得出完整的答案。</p></div>
@@ -526,12 +546,12 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 </section>
 <section id="discuss">
 <p class="eyebrow">全班討論</p>
-<h2>回想剛剛的三道關卡</h2>
+<h2>回想剛剛的拼圖協商</h2>
 <div class="col" style="gap:36px">
-<div class="step"><div class="step-n">1</div><p class="lead">發現碎片不夠的時候，你第一個反應是什麼？</p></div>
-<div class="step"><div class="step-n">2</div><p class="lead">開口跟別組借碎片，難不難？實際願意給的組數，跟你們剛才猜的一樣嗎？</p></div>
-<div class="step"><div class="step-n">3</div><p class="lead">被別人幫忙，或幫助別人的時候，你的感覺是什麼？</p></div>
-<div class="step"><div class="step-n">4</div><p class="lead">「們」和「滅」兩組的背面沒有數字。<span class="hl">他們對打開寶箱有幫助嗎？</span></p></div>
+<div class="step"><div class="step-n">1</div><p class="lead">拿到最多碎片的組：發現全是邊緣、最後要選一組加入時，你們在想什麼？</p></div>
+<div class="step"><div class="step-n">2</div><p class="lead">拿到核心碎片的組：怎麼決定要留哪一色？把其他顏色交出去，捨得嗎？</p></div>
+<div class="step"><div class="step-n">3</div><p class="lead">哪一張紙條讓你們最願意成交？它寫了什麼？</p></div>
+<div class="step"><div class="step-n">4</div><p class="lead">別組願意給你們的拼圖，跟原來預期的一樣嗎？</p></div>
 </div>
 </section>
 <section id="philpot" class="fire foot">
@@ -545,18 +565,10 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <p class="lead">旁觀者效應不是一定會發生。<b>只要有一個人先開口，其他人就會跟上。</b></p>
 <p class="source">資料來源：Philpot 等人 (2019), American Psychologist, 75(1)</p>
 </section>
-<section id="landmine" class="dark">
-<p class="eyebrow">回到真實生活</p>
-<h2>你聽過最不舒服的一句話</h2>
-<div class="row">
-<div class="card"><h3>匿名寫下來</h3><p>在分組或群組裡，你聽過哪一句話讓你很不舒服？</p></div>
-<div class="card amber"><h3>只寫那句話</h3><p>不寫是誰說的，<br>也不寫發生了什麼事。</p></div>
-<div class="card ink"><h3>全班一起想</h3><p>老師抽 1～2 張：<br>可以怎麼回？如果一開始換個說法呢？</p></div>
-</div>
-</section>
 <section id="thanks" class="warm">
 <p class="eyebrow">感謝小卡</p>
 <h2>「我想感謝＿＿＿，因為……」</h2>
+<p class="lead" style="margin:0 0 16px">老師會先把組內同學打亂、一對一配對，每個人都會收到一張。</p>
 <p class="lead" style="margin:0 0 40px">寫出對方做過的<span class="hl">具體事情</span>。可以是今天的闖關，也可以是這兩週的相處。</p>
 <div class="row">
 <div class="card amber"><h3>情緒穩定器</h3><p>大家很急的時候，<br>讓大家冷靜下來的人</p></div>
@@ -567,28 +579,13 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <p>想不到？翻開上週的歷程觀察紀錄卡，看看你寫下的「對團隊有幫助的事」。</p>
 </section>
 <section id="poster" class="fire">
-<p class="eyebrow">把今天學到的，加到上週的海報上</p>
-<h2>團隊合作小撇步・新增</h2>
+<h2>團隊合作小撇步</h2>
 <div class="col" style="gap:28px">
 <p class="lead">＋ 先承接心情，再說清楚誰、做什麼、什麼時候</p>
 <p class="lead">＋ 打字看不到語氣，所以要把心情寫出來</p>
 <p class="lead">＋ 需要幫忙，就直接、有禮貌地開口</p>
 <p class="lead">＋ 群組冒煙時，可以當那個先開口的人</p>
 <p class="lead">＋ ＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
-</div>
-</section>
-<section id="sources" class="dark">
-<p class="eyebrow">參考資料</p>
-<h2>本堂課介紹的研究</h2>
-<div class="col" style="gap:18px;font-size:24px">
-<p style="font-size:24px">Latané, B., &amp; Darley, J. M. (1968). Group inhibition of bystander intervention in emergencies. <i>Journal of Personality and Social Psychology, 10</i>(3), 215–221.</p>
-<p style="font-size:24px">Markey, P. M. (2000). Bystander intervention in computer-mediated communication. <i>Computers in Human Behavior, 16</i>(2), 183–188.</p>
-<p style="font-size:24px">Newton, E. (1990). The rocky road from actions to intentions. Doctoral dissertation, Stanford University.</p>
-<p style="font-size:24px">Kruger, J., Epley, N., Parker, J., &amp; Ng, Z.-W. (2005). Egocentrism over e-mail. <i>Journal of Personality and Social Psychology, 89</i>(6), 925–936.</p>
-<p style="font-size:24px">Flynn, F. J., &amp; Lake, V. K. B. (2008). If you need help, just ask. <i>Journal of Personality and Social Psychology, 95</i>(1), 128–143.</p>
-<p style="font-size:24px">Aronson, E. The Jigsaw Classroom（jigsaw.org）.</p>
-<p style="font-size:24px">Sherif, M., et al. (1954/1961). Intergroup conflict and cooperation: The Robbers Cave experiment.</p>
-<p style="font-size:24px">Philpot, R., et al. (2020). Would I be helped? <i>American Psychologist, 75</i>(1), 66–75.</p>
 </div>
 </section>
 </div></div>
@@ -940,6 +937,79 @@ revealBtn.addEventListener('click', () => {
 });
 document.addEventListener('slidechange', () => { if (busy) stop(); });
 drawTiles();
+}
+
+/* ===== 關卡二計時器與鷹架提示 ===== */
+{
+const TOTAL = 15 * 60;
+const HINTS = [
+  [5 * 60, '第 5 分鐘提示：還沒決定顏色的組，先決定你們要留哪一色。'],
+  [8 * 60, '第 8 分鐘提示：拿著邊緣碎片的組，看看哪一組最需要你們。'],
+  [11 * 60, '第 11 分鐘・協調會議：每組派一人到台前，可以開口說話 1 分鐘。']
+];
+const timeEl = document.getElementById('g2Time');
+const startBtn = document.getElementById('g2Start');
+const doneBtn = document.getElementById('g2Done');
+const resetBtn = document.getElementById('g2Reset');
+const hintEl = document.getElementById('g2Hint');
+const classTime = document.getElementById('classTime');
+let elapsed = 0, running = false, tick = null, lastAt = 0, shown = new Set(), actx = null;
+
+const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+function render() {
+  const left = TOTAL - elapsed;
+  timeEl.textContent = left >= 0 ? fmt(left) : '+' + fmt(-left);
+  timeEl.classList.toggle('over', left < 0);
+}
+function chime() {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime;
+    [880, 1175].forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + i * 0.18);
+      g.gain.exponentialRampToValueAtTime(0.3, t + i * 0.18 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.18 + 0.6);
+      o.connect(g).connect(actx.destination);
+      o.start(t + i * 0.18); o.stop(t + i * 0.18 + 0.65);
+    });
+  } catch (e) {}
+}
+function showHint(text) { hintEl.textContent = text; hintEl.classList.add('show'); chime(); }
+function step() {
+  const now = Date.now();
+  while (now - lastAt >= 1000) {
+    lastAt += 1000; elapsed++;
+    HINTS.forEach(([at, text]) => { if (elapsed >= at && !shown.has(at)) { shown.add(at); showHint(text); } });
+    if (elapsed === TOTAL) showHint('15 分鐘到了！還沒完成的話，繼續加油，計時會接著記下超過的時間。');
+  }
+  render();
+}
+function start() {
+  running = true; lastAt = Date.now();
+  tick = setInterval(step, 250);
+  startBtn.textContent = '暫停';
+  if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+}
+function pause() { running = false; clearInterval(tick); startBtn.textContent = '繼續'; }
+startBtn.addEventListener('click', () => running ? pause() : start());
+doneBtn.addEventListener('click', () => {
+  if (running) pause();
+  startBtn.textContent = '繼續';
+  const m = Math.floor(elapsed / 60), s = elapsed % 60;
+  if (classTime) classTime.textContent = '全班用時：' + m + ' 分 ' + s + ' 秒' + (elapsed <= TOTAL ? '，任務成功！' : '');
+  showHint('完成！全班用了 ' + m + ' 分 ' + s + ' 秒。');
+  hintEl.classList.remove('show'); void hintEl.offsetWidth; hintEl.classList.add('show');
+});
+resetBtn.addEventListener('click', () => {
+  pause(); elapsed = 0; shown = new Set(); startBtn.textContent = '開始';
+  hintEl.classList.remove('show');
+  if (classTime) classTime.textContent = '全班用時：＿＿ 分 ＿＿ 秒';
+  render();
+});
+hintEl.addEventListener('click', () => hintEl.classList.remove('show'));
+render();
 }
 
 </script>
