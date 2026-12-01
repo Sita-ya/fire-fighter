@@ -201,6 +201,31 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 @keyframes hintIn { from { opacity: 0; transform: translateY(16px); } }
 @media (prefers-reduced-motion: reduce) { .g2-hint.show { animation: none; } }
 
+/* ===== 最後一頁：寶箱 ===== */
+#chest { text-align: center; }
+.chest-title { font-size: 96px; font-weight: 900; color: #F2A93B !important; margin: 0; height: 130px; opacity: 0; transform: translateY(24px); transition: opacity .5s ease .5s, transform .5s ease .5s; }
+#chest.opened .chest-title { opacity: 1; transform: none; }
+.chest-wrap { width: 860px; cursor: pointer; outline: none; }
+.chest-wrap:focus-visible { outline: 4px solid #F2A93B; outline-offset: 8px; border-radius: 24px; }
+.chest-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chest-svg g { transform-box: fill-box; }
+.chest-svg .lid-closed { transform-origin: 50% 0%; transition: transform .45s cubic-bezier(.4,0,.2,1), opacity .3s ease .15s; }
+.chest-svg .lid-open { transform-origin: 50% 100%; transform: scaleY(0); transition: transform .55s cubic-bezier(.2,.9,.3,1.2) .1s; }
+.chest-svg .rim, .chest-svg .glow, .chest-svg .sparks { opacity: 0; transition: opacity .6s ease .35s; }
+.chest-svg .rays { opacity: 0; transform-box: view-box; transform-origin: 400px 360px; transition: opacity .8s ease .45s; animation: chestSpin 18s linear infinite; }
+.chest-svg .sp { transform-origin: 50% 50%; animation: chestTwinkle 1.6s ease-in-out infinite; animation-delay: var(--d); }
+#chest.opened .lid-closed { transform: translateY(-30px) scaleY(.08); opacity: 0; }
+#chest.opened .lid-open { transform: scaleY(1); }
+#chest.opened .rim, #chest.opened .glow, #chest.opened .sparks, #chest.opened .rays { opacity: 1; }
+.chest-wrap.shake { animation: chestShake .55s ease-in-out; }
+.chest-hint { font-size: 36px; font-weight: 700; color: #D9D3C7 !important; margin: 8px 0 0; transition: opacity .3s; animation: chestPulse 1.6s ease-in-out infinite; }
+#chest.opened .chest-hint { opacity: 0; animation: none; }
+@keyframes chestSpin { to { transform: rotate(360deg); } }
+@keyframes chestTwinkle { 0%, 100% { transform: scale(.35); opacity: .3; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes chestShake { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-3deg); } 30% { transform: rotate(3deg); } 45% { transform: rotate(-2.5deg); } 60% { transform: rotate(2.5deg); } 75% { transform: rotate(-1deg); } }
+@keyframes chestPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .chest-svg .rays, .chest-svg .sp, .chest-hint, .chest-wrap.shake { animation: none; } }
+
 </style>
 </head>
 <body>
@@ -587,6 +612,49 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <p class="lead">＋ 群組冒煙時，可以當那個先開口的人</p>
 <p class="lead">＋ ＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
 </div>
+</section>
+<section id="chest" class="dark" style="align-items:center;justify-content:center;padding:64px 128px">
+<p class="chest-title" id="chestTitle">任務完成！</p>
+<div class="chest-wrap interactive" id="chestWrap" role="button" tabindex="0" aria-label="點一下打開寶箱">
+<svg class="chest-svg" viewBox="0 0 800 700" width="800" height="700" aria-label="寶箱"><defs>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A65A2A"/><stop offset="1" stop-color="#7A3E1B"/></linearGradient>
+<linearGradient id="lidwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8662F"/><stop offset="1" stop-color="#8A4720"/></linearGradient>
+<linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E1E0D"/><stop offset="0.6" stop-color="#7A3E1B"/><stop offset="1" stop-color="#C9792F"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="0.5" stop-color="#F2A93B"/><stop offset="1" stop-color="#C9821F"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6D0" stop-opacity="1"/><stop offset="0.35" stop-color="#FFD66B" stop-opacity="0.75"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient>
+<radialGradient id="raygrad" gradientUnits="userSpaceOnUse" cx="400" cy="360" r="560"><stop offset="0.15" stop-color="#FFE08A" stop-opacity="0.55"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient>
+<radialGradient id="lift" gradientUnits="userSpaceOnUse" cx="400" cy="350" r="360"><stop offset="0" stop-color="#FFF6D0" stop-opacity="0.95"/><stop offset="0.4" stop-color="#FFD66B" stop-opacity="0.55"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient>
+</defs><g class="rays" fill="url(#raygrad)"><path d="M400 360 L957 306 L957 414 Z"/><path d="M400 360 L936 524 L894 623 Z"/><path d="M400 360 L832 716 L756 792 Z"/><path d="M400 360 L663 854 L564 896 Z"/><path d="M400 360 L454 917 L346 917 Z"/><path d="M400 360 L236 896 L137 854 Z"/><path d="M400 360 L44 792 L-32 716 Z"/><path d="M400 360 L-94 623 L-136 524 Z"/><path d="M400 360 L-157 414 L-157 306 Z"/><path d="M400 360 L-136 196 L-94 97 Z"/><path d="M400 360 L-32 4 L44 -72 Z"/><path d="M400 360 L137 -134 L236 -176 Z"/><path d="M400 360 L346 -197 L454 -197 Z"/><path d="M400 360 L564 -176 L663 -134 Z"/><path d="M400 360 L756 -72 L832 4 Z"/><path d="M400 360 L894 97 L936 196 Z"/></g><ellipse class="glow" cx="400" cy="330" rx="420" ry="300" fill="url(#glow)"/><g class="lid-open">
+<path d="M58 350 L80 120 Q84 92 120 92 H680 Q716 92 720 120 L742 350 Z" fill="url(#inner)"/>
+<path d="M240 100 L224 350 M400 100 V350 M560 100 L576 350" stroke="#3A1C0C" stroke-width="5" opacity="0.45"/>
+<path d="M138 98 H176 L166 350 H124 Z" fill="url(#gold)" opacity="0.9"/>
+<path d="M624 98 H662 L676 350 H634 Z" fill="url(#gold)" opacity="0.9"/>
+<path d="M58 350 L80 120 Q84 92 120 92 H680 Q716 92 720 120 L742 350" fill="none" stroke="url(#gold)" stroke-width="16" stroke-linejoin="round"/>
+</g><g class="rim">
+<ellipse cx="400" cy="300" rx="400" ry="230" fill="url(#lift)"/>
+<ellipse cx="400" cy="352" rx="380" ry="34" fill="#FFF3C4"/>
+<ellipse cx="400" cy="352" rx="360" ry="18" fill="#FFFFFF"/>
+</g><g class="box">
+<rect x="40" y="360" width="720" height="300" rx="18" fill="url(#wood)"/>
+<rect x="40" y="455" width="720" height="6" fill="#6A3416" opacity="0.6"/>
+<rect x="40" y="555" width="720" height="6" fill="#6A3416" opacity="0.6"/>
+<rect x="110" y="360" width="46" height="300" fill="url(#gold)"/>
+<rect x="644" y="360" width="46" height="300" fill="url(#gold)"/>
+<rect x="40" y="634" width="720" height="26" rx="10" fill="url(#gold)"/>
+<rect x="34" y="352" width="732" height="30" rx="10" fill="url(#gold)"/>
+<rect x="348" y="368" width="104" height="118" rx="14" fill="url(#gold)" stroke="#A86A14" stroke-width="4"/>
+<circle cx="400" cy="415" r="15" fill="#3A1E0C"/>
+<path d="M392 420 L408 420 L404 458 L396 458 Z" fill="#3A1E0C"/>
+</g><g class="lid-closed">
+<path d="M40 356 V250 Q40 170 130 170 H670 Q760 170 760 250 V356 Z" fill="url(#lidwood)"/>
+<path d="M40 268 H760" stroke="#6A3416" stroke-width="6" opacity="0.5"/>
+<rect x="110" y="170" width="46" height="186" fill="url(#gold)"/>
+<rect x="644" y="170" width="46" height="186" fill="url(#gold)"/>
+<rect x="34" y="330" width="732" height="30" rx="10" fill="url(#gold)"/>
+<rect x="366" y="300" width="68" height="80" rx="10" fill="url(#gold)" stroke="#A86A14" stroke-width="4"/>
+</g><g class="sparks" fill="#FFF6D0"><g class="sp" style="--d:0.00s"><path d="M120 44 Q120 70 146 70 Q120 70 120 96 Q120 70 94 70 Q120 70 120 44 Z"/></g><g class="sp" style="--d:0.23s"><path d="M690 30 Q690 60 720 60 Q690 60 690 90 Q690 60 660 60 Q690 60 690 30 Z"/></g><g class="sp" style="--d:0.46s"><path d="M290 208 Q290 230 312 230 Q290 230 290 252 Q290 230 268 230 Q290 230 290 208 Z"/></g><g class="sp" style="--d:0.69s"><path d="M520 224 Q520 250 546 250 Q520 250 520 276 Q520 250 494 250 Q520 250 520 224 Z"/></g><g class="sp" style="--d:0.92s"><path d="M40 202 Q40 220 58 220 Q40 220 40 238 Q40 220 22 220 Q40 220 40 202 Z"/></g><g class="sp" style="--d:1.15s"><path d="M770 180 Q770 200 790 200 Q770 200 770 220 Q770 200 750 200 Q770 200 770 180 Z"/></g><g class="sp" style="--d:1.38s"><path d="M400 6 Q400 40 434 40 Q400 40 400 74 Q400 40 366 40 Q400 40 400 6 Z"/></g><g class="sp" style="--d:1.61s"><path d="M210 286 Q210 300 224 300 Q210 300 210 314 Q210 300 196 300 Q210 300 210 286 Z"/></g><g class="sp" style="--d:1.84s"><path d="M600 284 Q600 300 616 300 Q600 300 600 316 Q600 300 584 300 Q600 300 600 284 Z"/></g><g class="sp" style="--d:2.07s"><path d="M420 172 Q420 190 438 190 Q420 190 420 208 Q420 190 402 190 Q420 190 420 172 Z"/></g><g class="sp" style="--d:2.30s"><path d="M330 108 Q330 120 342 120 Q330 120 330 132 Q330 120 318 120 Q330 120 330 108 Z"/></g><g class="sp" style="--d:2.53s"><path d="M480 96 Q480 110 494 110 Q480 110 480 124 Q480 110 466 110 Q480 110 480 96 Z"/></g></g></svg>
+</div>
+<p class="chest-hint" id="chestHint">點一下，打開寶箱</p>
 </section>
 </div></div>
 <div id="progress"></div>
@@ -1010,6 +1078,47 @@ resetBtn.addEventListener('click', () => {
 });
 hintEl.addEventListener('click', () => hintEl.classList.remove('show'));
 render();
+}
+
+/* ===== 最後一頁：寶箱 ===== */
+{
+const slide = document.getElementById('chest');
+const wrap = document.getElementById('chestWrap');
+let busy = false, actx = null;
+function sparkle() {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime;
+    [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      const s = t + i * 0.08;
+      g.gain.setValueAtTime(0.0001, s);
+      g.gain.exponentialRampToValueAtTime(0.22, s + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, s + 0.9);
+      o.connect(g).connect(actx.destination);
+      o.start(s); o.stop(s + 0.95);
+    });
+  } catch (e) {}
+}
+function toggle() {
+  if (busy) return;
+  if (slide.classList.contains('opened')) { slide.classList.remove('opened'); wrap.setAttribute('aria-label', '點一下打開寶箱'); return; }
+  busy = true;
+  wrap.classList.add('shake');
+  setTimeout(() => {
+    wrap.classList.remove('shake');
+    slide.classList.add('opened');
+    wrap.setAttribute('aria-label', '寶箱已打開，再點一下可以關上');
+    sparkle();
+    busy = false;
+  }, 560);
+}
+wrap.addEventListener('click', toggle);
+wrap.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(); }
+});
 }
 
 </script>
