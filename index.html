@@ -115,6 +115,12 @@ section.fire .source { color: #F9D9A6; }
 .msg-wrap { display: flex; gap: 16px; align-items: flex-end; }
 
 section.fire .card .num-s { color: #B8341C; }
+.gb-board { display: flex; flex-direction: column; gap: 22px; }
+.gb-tray { display: flex; flex-wrap: wrap; gap: 14px; min-height: 76px; padding: 14px; border-radius: 20px; background: #F3E9DC; }
+.gb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.gb-cell { position: relative; height: 180px; border: 4px dashed #D9CDBA; border-radius: 22px; background: #FFFDF9; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px; padding: 16px; }
+.gb-no { position: absolute; left: 14px; top: 8px; font-family: 'Oswald', Arial, sans-serif; font-size: 30px; font-weight: 700; color: #D9CDBA; }
+.gb-chip { height: 64px; padding: 0 22px; border-radius: 999px; background: #D9482B; color: #FBF6EE; font-size: 28px; font-weight: 900; display: flex; align-items: center; box-shadow: 0 6px 0 rgba(31,36,48,.2); white-space: nowrap; }
 
 /* ===== 播放器 ===== */
 html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
@@ -225,6 +231,12 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 @keyframes chestShake { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-3deg); } 30% { transform: rotate(3deg); } 45% { transform: rotate(-2.5deg); } 60% { transform: rotate(2.5deg); } 75% { transform: rotate(-1deg); } }
 @keyframes chestPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .chest-svg .rays, .chest-svg .sp, .chest-hint, .chest-wrap.shake { animation: none; } }
+#deck .gb-chip { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; position: relative; }
+#deck .gb-chip.drag { cursor: grabbing; z-index: 20; box-shadow: 0 18px 36px rgba(31,36,48,.35); transition: none; }
+#deck .gb-cell.gb-over, #deck .gb-tray.gb-over { border-color: #D9482B; background: #FDEDE6; }
+#deck .gb-tray { gap: 10px; padding: 14px; flex-wrap: nowrap; }
+#deck .gb-chip { padding: 0 18px; }
+.gb-reset { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); height: 56px; padding: 0 24px; border-radius: 999px; border: 3px solid #1F2430; background: transparent; color: #1F2430; font: 700 24px/1 'Noto Sans TC', sans-serif; cursor: pointer; }
 
 </style>
 </head>
@@ -521,15 +533,25 @@ html, body { margin: 0; height: 100%; background: #111318; overflow: hidden; }
 <section id="g2-rules">
 <p class="eyebrow">關卡二・拼圖協商</p>
 <h2 style="margin:0 0 48px">四個字，六個組：有捨才有得</h2>
-<div class="row" style="gap:16px;align-items:stretch">
-<div class="card" style="flex:0 0 230px"><p class="num-s">1</p><h3 style="margin-top:16px">領信封</h3></div>
-<svg width="48" height="48" viewBox="0 0 48 48" aria-label="接著" style="flex:none;align-self:center"><path d="M6 24h30M26 12l12 12-12 12" stroke="#B8341C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="card amber"><p class="num-s">2</p><h3 style="margin-top:16px">任務</h3><p>目前有六組，但拼圖只有四個字，各組要開始思考：如何取捨？要和哪一組合作？要如何協商？這一回合，一定會有兩組需要和別組合作。</p></div>
-<svg width="48" height="48" viewBox="0 0 48 48" aria-label="接著" style="flex:none;align-self:center"><path d="M6 24h30M26 12l12 12-12 12" stroke="#B8341C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="card ink"><p class="num-s">3</p><h3 style="margin-top:16px">只能寫紙條</h3><p>模擬網路訊息傳送。組與組之間不能說話，只能寫紙條。每組一次只能送出一張，雙方都寫「成交」才能交換。合併後，組內可以小聲說話。</p></div>
-<svg width="48" height="48" viewBox="0 0 48 48" aria-label="接著" style="flex:none;align-self:center"><path d="M6 24h30M26 12l12 12-12 12" stroke="#B8341C" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="card"><p class="num-s">4</p><h3 style="margin-top:16px">全班一起計時</h3><p>標準出勤時間 15 分鐘。先拼完的組別不算獲勝，要齊心協力讓四個組別依序拼出四個字，才算任務成功。</p></div>
+<div class="col" style="gap:30px">
+<div class="step" style="align-items:center"><div class="step-n">1</div><h3 style="margin:0;flex:0 0 280px">領信封</h3><p style="margin:0;font-size:32px">依關卡一的名次領取。</p></div>
+<div class="step" style="align-items:center"><div class="step-n" style="background:#F2A93B;color:#1F2430">2</div><h3 style="margin:0;flex:0 0 280px">任務</h3><p style="margin:0;font-size:32px;line-height:1.5">目前有六組，但<span style="color:#d9482b"><b>拼圖只有四個字</b></span>！！<br>各組要開始思考：如何取捨？要和哪一組合作？如何協商？<br>這一回合，會有兩組需要和別組合作。<b>決定合作的組別，優先來和老師說。</b><br>最後，<span style="color:#d9482b"><b>每組</b></span><b>只能保留、收集</b><span style="color:#d9482b"><b>一種顏色，拼出一個字</b></span><b>。</b></p></div>
+<div class="step" style="align-items:center"><div class="step-n" style="background:#1F2430">3</div><h3 style="margin:0;flex:0 0 280px">只能寫紙條</h3><p style="margin:0;font-size:32px;line-height:1.5">這一關，我們會模擬網路訊息傳送。<br>所以，<span style="color:#d9482b"><b>組與組之間不能說話，只能寫紙條</b></span>，雙方都寫「成交」才能交換。<br>合併後，組內可以小聲說話。</p></div>
+<div class="step" style="align-items:center"><div class="step-n">4</div><h3 style="margin:0;flex:0 0 280px">全班一起計時</h3><p style="margin:0;font-size:32px;line-height:1.5">標準出勤時間 15 分鐘。<b>先拼完的組別不算獲勝</b>，<br><b>要</b><span style="color:#d9482b"><b>全班</b></span><b>齊心協力讓</b><span style="color:#d9482b"><b>四個組，</b></span><b>拼出</b><span style="color:#d9482b"><b>四個字</b></span>，才算任務成功。</p></div>
 </div>
+</section>
+<section id="g2-board">
+<p class="eyebrow">關卡二・拼圖協商</p>
+<h2 style="margin:0 0 40px">規則看這裡</h2>
+<div class="row" style="gap:56px;align-items:flex-start">
+<div class="col" style="flex:0 0 820px;gap:26px">
+<div class="step" style="gap:24px"><div class="step-n" style="width:68px;height:68px;font-size:36px">1</div><div><h3 style="margin:0 0 4px;font-size:36px">六組，四個字</h3><p style="margin:0;font-size:28px;line-height:1.45">成功規則：一組拼一個字，也就是<span style="color:#d9482b"><b>一組只留一種顏色</b></span>。</p></div></div>
+<div class="step" style="gap:24px"><div class="step-n" style="width:68px;height:68px;font-size:36px">2</div><div><h3 style="margin:0 0 4px;font-size:36px">不能說話，只能寫紙條</h3><p style="margin:0;font-size:28px;line-height:1.45">模擬網路訊息傳送。<br>組與組之間<span style="color:#d9482b"><b>不能說話</b></span>，只能傳遞協商紙條，<br>當雙方都回覆「成交」才能交換。</p></div></div>
+<div class="step" style="gap:24px"><div class="step-n" style="width:68px;height:68px;font-size:36px">3</div><div><h3 style="margin:0 0 4px;font-size:36px">拼上黑板</h3><p style="margin:0;font-size:28px;line-height:1.45;font-weight:700;color:#d9482b">四個組別把拼圖依序拼在四面黑板上。</p></div></div>
+<div class="step" style="gap:24px"><div class="step-n" style="width:68px;height:68px;font-size:36px">4</div><div><h3 style="margin:0 0 4px;font-size:36px">念出通關密碼</h3><p style="margin:0;font-size:28px;line-height:1.45">全班一起念出通關密碼，才算成功！</p></div></div>
+</div>
+</div>
+<div id="gbBoard"><div class="gb-tray" id="gbTray" style="position:absolute;left:938px;top:200px;width:939px;height:104px;box-sizing:border-box;align-items:center;justify-content:center"><div class="gb-chip" data-g="1">第 1 組</div><div class="gb-chip" data-g="2">第 2 組</div><div class="gb-chip" data-g="3">第 3 組</div><div class="gb-chip" data-g="4">第 4 組</div><div class="gb-chip" data-g="5">第 5 組</div><div class="gb-chip" data-g="6">第 6 組</div></div><div class="gb-cell" data-cell="1" style="position:absolute;left:938px;top:347px;width:436px;height:220px;box-sizing:border-box"><span class="gb-no">1</span></div><div class="gb-cell" data-cell="2" style="position:absolute;left:1441px;top:347px;width:436px;height:220px;box-sizing:border-box"><span class="gb-no">2</span></div><div class="gb-cell" data-cell="3" style="position:absolute;left:938px;top:623px;width:436px;height:220px;box-sizing:border-box"><span class="gb-no">3</span></div><div class="gb-cell" data-cell="4" style="position:absolute;left:1441px;top:623px;width:436px;height:220px;box-sizing:border-box"><span class="gb-no">4</span></div><button class="gb-reset interactive" id="gbReset" type="button" style="position:absolute;left:auto;right:43px;top:866px;transform:none">全部歸位</button></div>
 <div class="g2-timer interactive">
 <p class="g2-time" id="g2Time">15:00</p>
 <button class="g2-btn lock" id="g2Start" type="button">開始</button>
@@ -1120,6 +1142,54 @@ wrap.addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(); }
 });
 }
+
+/* ---- 關卡二：組別分格（拖移） ---- */
+(() => {
+  const board = document.getElementById('gbBoard');
+  if (!board) return;
+  const tray = document.getElementById('gbTray');
+  const chips = [...board.querySelectorAll('.gb-chip')];
+  let drag = null;
+  chips.forEach(c => {
+    c.classList.add('interactive');
+    c.addEventListener('pointerdown', e => {
+      e.preventDefault(); e.stopPropagation();
+      c.setPointerCapture(e.pointerId);
+      drag = { c, x: e.clientX, y: e.clientY };
+      c.classList.add('drag');
+    });
+    c.addEventListener('pointermove', e => {
+      if (!drag || drag.c !== c) return;
+      const s = window.__deckScale || 1;
+      c.style.transform = `translate(${(e.clientX - drag.x) / s}px, ${(e.clientY - drag.y) / s}px) scale(1.06)`;
+      const t = target(e);
+      board.querySelectorAll('.gb-over').forEach(el => el !== t && el.classList.remove('gb-over'));
+      if (t) t.classList.add('gb-over');
+    });
+    const end = e => {
+      if (!drag || drag.c !== c) return;
+      const t = target(e);
+      board.querySelectorAll('.gb-over').forEach(el => el.classList.remove('gb-over'));
+      c.classList.remove('drag'); c.style.transform = '';
+      if (t) {
+        t.appendChild(c);
+        if (t === tray) [...tray.children].sort((a, b) => a.dataset.g - b.dataset.g).forEach(x => tray.appendChild(x));
+      }
+      drag = null;
+    };
+    c.addEventListener('pointerup', end);
+    c.addEventListener('pointercancel', end);
+  });
+  function target(e) {
+    const c = drag.c;
+    c.style.visibility = 'hidden';
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    c.style.visibility = '';
+    return el && el.closest('#gbBoard .gb-cell, #gbTray');
+  }
+  const reset = document.getElementById('gbReset');
+  if (reset) reset.addEventListener('click', () => chips.forEach(c => tray.appendChild(c)));
+})();
 
 </script>
 </body>
